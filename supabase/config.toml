@@ -1,0 +1,2 @@
+[functions.souki-store]
+verify_jwt = false

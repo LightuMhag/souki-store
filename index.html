@@ -245,6 +245,9 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 const ADMIN_ROUTE='souki-vault-admin';   // secret route: #souki-vault-admin  (change here)
 const PREVIEW_TAPS=true;                  // preview only: 7 quick taps on the logo open the admin route. Set false before going live.
 const LS='souki_store_v1',LL='souki_lang';
+const SUPABASE_URL='https://prhjmysxgbrkczneclep.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InByaGpteXN4Z2Jya2N6bmVjbGVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMjM2NjAsImV4cCI6MjExMjU5OTY2MH0.GvpXXwvlAEXOfPiR47iDsZIGbEhtD_9wXblOnQ2h9SA';
+const STORE_API=SUPABASE_URL+'/functions/v1/souki-store';
 
 /* ---------- 58 wilayas: [code, ar, fr, home, desk, days, available] (Sawa9ly rates) ---------- */
 const W=[
@@ -319,42 +322,49 @@ function load(){
   }catch(e){}
   return d;
 }
-async function pushCloud(){
-  const u=(S.settings.cloudUrl||'').trim();
-  if(!u)return;
-  try{
-    const headers={'Content-Type':'application/json'};
-    if(S.settings.cloudKey)headers['X-Master-Key']=S.settings.cloudKey.trim();
-    const payload={products:S.products,categories:S.categories,rates:S.rates,communes:S.communes,settings:{announce:S.settings.announce,badges:S.settings.badges,whatsapp:S.settings.whatsapp}};
-    await fetch(u,{method:'PUT',headers,body:JSON.stringify(payload)});
-  }catch(_){}
+let adminPassword='',cloudQueue=Promise.resolve();
+function apiHeaders(password=''){
+  const h={'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
+  if(password)h['X-Admin-Password']=password;
+  return h;
 }
-async function pullCloud(){
-  const u=(S.settings.cloudUrl||'').trim();
-  if(!u)return false;
-  try{
-    const headers={};
-    if(S.settings.cloudKey)headers['X-Master-Key']=S.settings.cloudKey.trim();
-    const r=await fetch(u,{headers});
-    if(!r.ok)return false;
-    const j=await r.json();
-    const rec=(j&&j.record&&typeof j.record==='object')?j.record:(j&&typeof j.products==='object'?j:null);
-    if(!rec)return false;
-    S=merge(S,{
-      products:Array.isArray(rec.products)?rec.products:S.products,
-      categories:Array.isArray(rec.categories)?rec.categories:S.categories,
-      rates:rec.rates&&typeof rec.rates==='object'?{...S.rates,...rec.rates}:S.rates,
-      communes:rec.communes&&typeof rec.communes==='object'?{...S.communes,...rec.communes}:S.communes,
-      settings:merge(S.settings,rec.settings||{})
-    });
-    try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}
+function cloudRecord(){
+  return{products:S.products,categories:S.categories,orders:S.orders,rates:S.rates,communes:S.communes,seq:S.seq,settings:S.settings};
+}
+function pushCloud(){
+  if(!authed||!adminPassword)return Promise.resolve(false);
+  const payload=JSON.stringify({record:cloudRecord()});
+  cloudQueue=cloudQueue.catch(()=>{}).then(async()=>{
+    const r=await fetch(STORE_API,{method:'PUT',headers:apiHeaders(adminPassword),body:payload});
+    if(!r.ok)throw new Error(r.status===401?'كلمة مرور الإدارة غير صحيحة. سجّل الدخول مجددًا.':'تعذّر حفظ البيانات في Supabase ('+r.status+').');
     return true;
-  }catch(_){return false}
+  }).catch(e=>{toast(e.message||'تعذّر حفظ البيانات على الخادم.','err');return false});
+  return cloudQueue;
 }
-function save(){try{localStorage.setItem(LS,JSON.stringify(S));pushCloud();return true}catch(e){toast('تعذّر الحفظ: مساحة المتصفح ممتلئة. قلّل حجم الصور.','err');return false}}
+async function pullCloud(admin=false,password=''){
+  const r=await fetch(STORE_API+(admin?'?admin=1':''),{headers:apiHeaders(password)});
+  if(!r.ok)return false;
+  const j=await r.json(),rec=j&&j.record;
+  if(!rec||typeof rec!=='object')return false;
+  S=merge(S,{
+    products:Array.isArray(rec.products)?rec.products:S.products,
+    categories:Array.isArray(rec.categories)?rec.categories:S.categories,
+    orders:admin&&Array.isArray(rec.orders)?rec.orders:S.orders,
+    rates:rec.rates&&typeof rec.rates==='object'?{...S.rates,...rec.rates}:S.rates,
+    communes:rec.communes&&typeof rec.communes==='object'?{...S.communes,...rec.communes}:S.communes,
+    seq:admin&&typeof rec.seq==='number'?rec.seq:S.seq,
+    settings:merge(S.settings,rec.settings||{})
+  });
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}
+  return true;
+}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(S));if(authed)pushCloud();return true}
+  catch(e){toast('تعذّر الحفظ: مساحة المتصفح ممتلئة. قلّل حجم الصور.','err');return false}
+}
 let lang='ar';try{lang=localStorage.getItem(LL)||'ar'}catch(e){}
 if(!T[lang])lang='ar';
-let authed=false;try{authed=sessionStorage.getItem('souki_adm')==='1'}catch(e){}
+let authed=false;
 const ui={q:'',cat:'',gi:0,li:0,formFor:null,done:null};
 const adm={tab:'orders',flt:'all',pe:null,oe:null,wsel:'47'};
 let form=newForm();
@@ -548,7 +558,7 @@ async function notifyTelegram(o,test){
   const{tgToken,tgChat}=S.settings;if(!tgToken||!tgChat)return false;
   try{const r=await fetch(`https://api.telegram.org/bot${encodeURIComponent(tgToken)}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:tgChat,text:test?'✅ اختبار الاتصال من سوقي ستور':'🛒 طلب جديد '+o.id+'\n\n'+orderText(o)})});const j=await r.json();return !!j.ok}catch(e){return false}
 }
-function submit(){
+async function submit(){
   const p=curP();if(!p||!p.stock)return;
   const e=validate();
   ['name','phone','wil','com','addr'].forEach(k=>{const el=$('#e-'+k),fd=$('#fd-'+k);if(el)el.textContent=e[k]||'';if(fd)fd.classList.toggle('bad',!!e[k])});
@@ -558,10 +568,14 @@ function submit(){
   const w=W.find(x=>x[0]==form.wil);
   const l=S.communes[form.wil]||[];
   const com=(!l.length||form.com==='__o')?form.com2.trim():form.com;
-  S.seq++;
-  const o={id:'SK-'+String(S.seq).padStart(4,'0'),ts:Date.now(),status:'جديد',pid:p.id,pname:pick(p.name),unit:p.price,qty:form.qty,name:form.name.trim(),phone:form.phone.replace(/[\s.\-]/g,''),wil:Number(form.wil),wilName:w[1],com,addr:form.addr.trim(),dt:form.dt,note:form.note.trim(),ship:c.ship,total:c.total};
-  S.orders.unshift(o);save();notifyTelegram(o);
-  ui.done=o;chime();form=newForm();$('#ocard').innerHTML=orderCard(p);$('#ocard').scrollIntoView({behavior:'smooth',block:'center'});
+  const o={pid:p.id,qty:form.qty,name:form.name.trim(),phone:form.phone.replace(/[\s.\-]/g,''),wil:Number(form.wil),wilName:w[1],com,addr:form.addr.trim(),dt:form.dt,note:form.note.trim()};
+  try{
+    const r=await fetch(STORE_API,{method:'POST',headers:apiHeaders(),body:JSON.stringify({action:'order',order:o})});
+    const j=await r.json();
+    if(!r.ok||!j.order)throw new Error(j.error||'تعذّر إرسال الطلب. حاول مرة أخرى.');
+    S.seq=Number(j.seq)||S.seq;try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}
+    ui.done=j.order;chime();form=newForm();$('#ocard').innerHTML=orderCard(p);$('#ocard').scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(e){toast(e.message||'تعذّر الاتصال بالخادم. لم يتم إرسال الطلب.','err')}
 }
 
 /* ---------- admin ---------- */
@@ -570,13 +584,11 @@ async function hashPw(pw,salt){
   catch(e){let h=5381;const s=salt+':'+pw;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return'x'+h}
 }
 function adminGate(){
-  const first=!S.settings.hash;
-  return`<div class="ad"><div class="gate"><div class="card"><div class="row" style="margin-bottom:10px">${LOGO}<div><h3 style="margin:0">${first?'إنشاء كلمة مرور الإدارة':'دخول الإدارة'}</h3><div class="muted" style="font-size:14px">Souki Store</div></div></div>
-  <div class="field" data-enter="#gbtn"><label>كلمة المرور${first?' (8 أحرف على الأقل)':''}</label><input id="gpw" type="password" autocomplete="${first?'new-password':'current-password'}"></div>
-  ${first?`<div class="field" data-enter="#gbtn"><label>أعد كتابة كلمة المرور</label><input id="gpw2" type="password" autocomplete="new-password"></div>`:''}
+  return`<div class="ad"><div class="gate"><div class="card"><div class="row" style="margin-bottom:10px">${LOGO}<div><h3 style="margin:0">دخول الإدارة</h3><div class="muted" style="font-size:14px">Souki Store</div></div></div>
+  <div class="field" data-enter="#gbtn"><label>كلمة مرور الإدارة</label><input id="gpw" type="password" autocomplete="current-password"></div>
   <div class="err" id="gerr"></div>
-  <button class="btn btn-p btn-b" id="gbtn" data-act="${first?'setpw':'login'}">${first?'حفظ ودخول':'دخول'}</button>
-  <div class="note">في نسخة المعاينة تُحفظ كلمة المرور داخل هذا المتصفح فقط. الحماية الحقيقية على الخادم تحتاج إعدادًا إضافيًا عند النشر.</div></div></div></div>`;
+  <button class="btn btn-p btn-b" id="gbtn" data-act="login">دخول</button>
+  <div class="note">تُتحقق كلمة المرور على الخادم، ولا تُحفظ في هذا المتصفح. تُضبط مرة واحدة في إعدادات Supabase.</div></div></div></div>`;
 }
 function adminPage(){
   if(!authed)return adminGate();
@@ -616,8 +628,7 @@ function admSet(){
   <div class="card"><h3>شارات الثقة</h3>${s.badges.map((b,i)=>`<div class="g3" style="margin:8px 0">${['ar','fr','en'].map(l=>`<input data-badge="${i}:${l}" value="${esc(b[l]||'')}" dir="${l==='ar'?'rtl':'ltr'}">`).join('')}<div><button class="btn btn-d btn-s" data-act="badgedel" data-i="${i}">حذف</button></div></div>`).join('')}<button class="btn btn-o btn-s mt" data-act="badgeadd">إضافة شارة</button></div>
   <div class="card"><h3>التواصل</h3><div class="field"><label>رقم واتساب (بصيغة دولية، مثال 213550000000)</label><input data-set="whatsapp" value="${esc(s.whatsapp)}" dir="ltr" inputmode="numeric"></div></div>
   <div class="card"><h3>إشعارات تيليغرام</h3><div class="note">في هذه النسخة يُرسل المتصفح الإشعار مباشرة، فيكون الرمز ظاهرًا لمن يفحص الصفحة. عند النشر الفعلي يُحفظ الرمز في الخادم كسر بيئي.</div><div class="g2"><div class="field"><label>رمز البوت (Bot Token)</label><input data-set="tgToken" value="${esc(s.tgToken)}" dir="ltr" autocomplete="off"></div><div class="field"><label>معرّف المحادثة (Chat ID)</label><input data-set="tgChat" value="${esc(s.tgChat)}" dir="ltr" autocomplete="off"></div></div><button class="btn btn-o btn-s" data-act="tgtest">إرسال رسالة اختبار</button></div>
-  <div class="card"><h3>كلمة مرور الإدارة</h3><div class="row"><input id="npw" type="password" placeholder="كلمة مرور جديدة (8 أحرف على الأقل)" style="max-width:320px" autocomplete="new-password"><button class="btn btn-p btn-s" data-act="pwchange">تغيير</button></div></div>
-  <div class="card"><h3>مزامنة المنتجات للزوار على كل الأجهزة (اختياري - JSONBin / API)</h3><p class="muted" style="margin-bottom:8px">بدون رابط مزامنة، يُحفظ ما تضيفه في متصفحك الحالي فقط ولا يظهر للزوار من أجهزة أخرى. ضع رابط تخزين سحابي (مثل JSONBin v3 bin URL) ليظهر المتجر لجميع الزوار.</p><div class="g2"><div class="field"><label>رابط المزامنة (Cloud / JSONBin URL)</label><input data-set="cloudUrl" value="${esc(s.cloudUrl||'')}" dir="ltr" placeholder="https://api.jsonbin.io/v3/b/..."></div><div class="field"><label>مفتاح الوصول (X-Master-Key إن وجد)</label><input data-set="cloudKey" value="${esc(s.cloudKey||'')}" dir="ltr" autocomplete="off"></div></div><button class="btn btn-o btn-s" data-act="cloudpull">مزامنة الآن من السحابة</button></div>
+  <div class="card"><h3>مزامنة المتجر</h3><p class="muted" style="margin-bottom:8px">تُحفظ المنتجات والطلبات والإعدادات في قاعدة Supabase المشتركة. يطّلع الزوار على المنتجات فقط، وتحتاج التغييرات إلى كلمة مرور الإدارة.</p><button class="btn btn-o btn-s" data-act="cloudpull">مزامنة الآن من الخادم</button></div>
   <div class="card"><h3>نسخة احتياطية</h3><p class="muted" style="margin-bottom:8px">البيانات محفوظة داخل هذا المتصفح. صدّر نسخة احتياطية بانتظام.</p><div class="row"><button class="btn btn-o btn-s" data-act="export">تصدير البيانات</button><label class="btn btn-o btn-s" style="cursor:pointer">استيراد بيانات<input type="file" accept="application/json" id="imp" hidden></label></div></div>`;
 }
 
@@ -700,11 +711,10 @@ document.addEventListener('click',async e=>{
   case'lbzoom':{const im=e.target;if(im.classList.toggle('z')){im.style.transformOrigin=(e.offsetX/im.clientWidth*100)+'% '+(e.offsetY/im.clientHeight*100)+'%'}break}
   case'dt':form.dt=v;refreshOrderBits();break;
   case'qm':case'qp':{form.qty=Math.min(99,Math.max(1,form.qty+(a==='qp'?1:-1)));$('#f-qty').value=form.qty;refreshOrderBits();break}
-  case'submit':submit();break;
+  case'submit':await submit();break;
   /* admin */
-  case'login':{const pw=$('#gpw').value;const h=await hashPw(pw,S.settings.salt);if(h===S.settings.hash){authed=true;try{sessionStorage.setItem('souki_adm','1')}catch(_){}render()}else{$('#gerr').textContent='كلمة المرور غير صحيحة'}break}
-  case'setpw':{const p1=$('#gpw').value,p2=$('#gpw2').value;if(p1.length<8){$('#gerr').textContent='كلمة المرور قصيرة: 8 أحرف على الأقل';break}if(p1!==p2){$('#gerr').textContent='كلمتا المرور غير متطابقتين';break}S.settings.salt=Math.random().toString(36).slice(2)+Date.now().toString(36);S.settings.hash=await hashPw(p1,S.settings.salt);save();authed=true;try{sessionStorage.setItem('souki_adm','1')}catch(_){}render();break}
-  case'logout':authed=false;try{sessionStorage.removeItem('souki_adm')}catch(_){}render();break;
+  case'login':{const pw=$('#gpw').value;try{const ok=await pullCloud(true,pw);if(ok){adminPassword=pw;authed=true;render()}else{$('#gerr').textContent='تعذّر الدخول. تحقق من كلمة المرور أو إعداد Supabase.'}}catch(_){$('#gerr').textContent='تعذّر الاتصال بخادم Supabase.'}break}
+  case'logout':authed=false;adminPassword='';render();break;
   case'tab':adm.tab=v;render();break;
   case'ocopy':{const o=S.orders.find(x=>x.id===id);copyText(orderText(o)).then?.(()=>{});toast('تم نسخ بيانات الطلب');break}
   case'oedit':{const o=S.orders.find(x=>x.id===id);adm.oe={...o,wilS:String(o.wil||'')};openModal(oModal(adm.oe));break}
@@ -731,8 +741,7 @@ document.addEventListener('click',async e=>{
   case'badgeadd':S.settings.badges.push({ar:'',fr:'',en:''});save();refreshBody();break;
   case'badgedel':S.settings.badges.splice(i,1);save();refreshBody();break;
   case'tgtest':{const ok=await notifyTelegram(null,true);toast(ok?'وصلت رسالة الاختبار':'تعذّر الإرسال. تحقّق من الرمز والمعرّف.',ok?'':'err');break}
-  case'cloudpull':{const ok=await pullCloud();if(ok)render();toast(ok?'تمت مزامنة بيانات المتجر':'تعذّر الجلب أو لا يوجد رابط مزامنة',ok?'':'err');break}
-  case'pwchange':{const p=$('#npw').value;if(p.length<8){toast('8 أحرف على الأقل','err');break}S.settings.salt=Math.random().toString(36).slice(2)+Date.now().toString(36);S.settings.hash=await hashPw(p,S.settings.salt);save();$('#npw').value='';toast('تم تغيير كلمة المرور');break}
+  case'cloudpull':{try{const ok=await pullCloud(true,adminPassword);if(ok)render();toast(ok?'تمت مزامنة بيانات المتجر':'تعذّرت المزامنة',ok?'':'err')}catch(_){toast('تعذّر الاتصال بخادم Supabase','err')}break}
   case'export':{const data=JSON.stringify(S);try{const D=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;if(D){await D.save({filename:'souki-store-backup.json',data});break}}catch(_){}const b=new Blob([data],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='souki-store-backup.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
   }
 });
@@ -777,7 +786,7 @@ function drawLB(){
   $('#lb').innerHTML=`<div class="lb" data-act="lbclose" role="dialog" aria-modal="true"><button class="lbx" data-act="lbclose" aria-label="close">✕</button>${m.length>1?`<button class="lbn l" data-act="lbprev" aria-label="prev">‹</button><button class="lbn r" data-act="lbnext" aria-label="next">›</button>`:''}<div class="lbc">${it.t==='img'?`<img src="${esc(it.src)}" data-act="lbzoom" alt="">`:`<div class="vid">${vidEl(it.src)}</div>`}</div></div>`;
 }
 render();
-(async()=>{if(await pullCloud())render()})();
+(async()=>{try{if(await pullCloud())render()}catch(_){toast('تعذّر تحميل المنتجات من Supabase','err')}})();
 })();
 </script>
 
