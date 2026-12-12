@@ -1,0 +1,11 @@
+{
+  "categories": [
+    { "id": "electronics", "name": { "ar": "إلكترونيات", "fr": "Électronique", "en": "Electronics" } },
+    { "id": "appliances", "name": { "ar": "أجهزة كهرومنزلية", "fr": "Électroménager", "en": "Home appliances" } },
+    { "id": "home", "name": { "ar": "أدوات منزلية وتنظيم", "fr": "Maison et rangement", "en": "Home & organization" } },
+    { "id": "accessories", "name": { "ar": "إكسسوارات", "fr": "Accessoires", "en": "Accessories" } },
+    { "id": "beauty", "name": { "ar": "عناية وجمال", "fr": "Beauté et soin", "en": "Beauty & care" } },
+    { "id": "toys", "name": { "ar": "ألعاب وهدايا", "fr": "Jeux et cadeaux", "en": "Toys & gifts" } }
+  ],
+  "products": []
+}
