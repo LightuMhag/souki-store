@@ -157,9 +157,10 @@ Deno.serve(async (request) => {
         const product = record.products?.find((item: any) => item.id === input.productId);
         const rating = Number(input.rating);
         if (
-          !product || !validText(input.name, 80) ||
+          !product ||
           !Number.isInteger(rating) || rating < 1 || rating > 5 ||
-          !validText(input.comment, 1000) || input.comment.trim().length < 3 ||
+          (input.name != null && (typeof input.name !== "string" || input.name.length > 80)) ||
+          (input.comment != null && (typeof input.comment !== "string" || input.comment.length > 1000)) ||
           (input.city != null && (typeof input.city !== "string" || input.city.length > 80))
         ) {
           return json({ error: "تحقّق من المنتج والاسم والتقييم والتعليق." }, 400);
@@ -167,10 +168,10 @@ Deno.serve(async (request) => {
         const review = {
           id: `review-${crypto.randomUUID()}`,
           productId: product.id,
-          name: input.name.trim(),
+          name: typeof input.name === "string" && input.name.trim() ? input.name.trim() : "زبون",
           city: typeof input.city === "string" ? input.city.trim() : "",
           rating,
-          comment: input.comment.trim(),
+          comment: typeof input.comment === "string" ? input.comment.trim() : "",
           status: record.settings?.reviewAutoPublish === true ? "approved" : "pending",
           verifiedPurchase: false,
           createdAt: new Date().toISOString(),

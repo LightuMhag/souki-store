@@ -22,8 +22,8 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 .mt{margin-top:8px}
 
 /* announcement + header */
-.annc{overflow:hidden;min-height:38px;background:linear-gradient(100deg,#eef5ff 0%,#fff 36%,#fff7de 72%,#edf9ff 100%);color:#123b86;text-align:center;border-bottom:1px solid rgba(18,59,134,.08);display:flex;align-items:center}
-.annc-track{display:inline-block;white-space:nowrap;padding-inline:28px;min-width:100%;font-weight:700;letter-spacing:.01em;animation:announceSweep 10s ease-in-out infinite}
+.annc{overflow:hidden;min-height:34px;background:linear-gradient(100deg,#123b86,#1a61a8 48%,#123b86);color:#fff;text-align:center;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center}
+.annc-track{display:inline-block;white-space:nowrap;padding-inline:24px;min-width:100%;font-size:13px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.16);animation:announceSweep 10s ease-in-out infinite}
 @keyframes announceSweep{0%{transform:translateX(115%)}25%{transform:translateX(38%)}42%{transform:translateX(0)}58%{transform:translateX(0)}100%{transform:translateX(-115%)}}
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(248,250,252,.72);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(11,19,43,.08)}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
@@ -51,8 +51,12 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 
 /* trust */
 .trust{display:grid;gap:10px;margin-top:-52px;position:relative;z-index:5}
-.tb{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(11,19,43,.06);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh);font-weight:600}
-.ti{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#e3f4f2;color:var(--teal-d)}
+.tb{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);border:1px solid rgba(18,59,134,.09);border-radius:18px;padding:14px 16px;box-shadow:0 16px 34px -24px rgba(18,59,134,.58);font-weight:700;position:relative;overflow:hidden}
+.tb::after{content:"";position:absolute;inset:auto 12px 0;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(.35);opacity:.7;transition:.28s ease}
+.tb:hover::after,.tb:focus-within::after{transform:scaleX(1);opacity:1}
+.ti{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#edf8ff,#dcecff);color:var(--navy);box-shadow:inset 0 0 0 1px rgba(18,59,134,.06);animation:trustPulse 3.8s ease-in-out infinite}
+.ti svg{filter:drop-shadow(0 3px 5px rgba(18,59,134,.12))}
+@keyframes trustPulse{0%,100%{transform:translateY(0);box-shadow:inset 0 0 0 1px rgba(18,59,134,.06),0 0 0 0 rgba(244,200,74,.05)}50%{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(18,59,134,.06),0 0 0 7px rgba(244,200,74,.06)}}
 @media(min-width:720px){.trust{grid-template-columns:repeat(3,1fr)}}
 
 /* shop */
@@ -256,6 +260,10 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 .sec{padding-top:46px}
 .chips{scroll-snap-type:x proximity}
 .chip{scroll-snap-align:start}
+.chip{border:1px solid rgba(18,59,134,.10);background:rgba(255,255,255,.88);font-weight:700;transition:.22s ease}
+.chip.on{background:var(--navy);color:#fff;box-shadow:0 9px 20px -12px rgba(18,59,134,.75)}
+.search input{background:rgba(255,255,255,.94);border-radius:18px;border-color:rgba(18,59,134,.12);box-shadow:0 12px 28px -24px rgba(18,59,134,.48)}
+.pc{background:linear-gradient(180deg,#fff,#fcfdff)}
 .pc{border:1px solid rgba(11,19,43,.07);border-radius:22px;box-shadow:0 8px 25px -20px rgba(11,19,43,.7);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
 .pc:hover{transform:translateY(-5px);border-color:rgba(13,148,136,.35);box-shadow:0 18px 34px -24px rgba(11,19,43,.55)}
 .pc-img{border-radius:21px 21px 0 0}
@@ -498,8 +506,8 @@ const LOGO=`<img class="brand-mark" src="assets/souki-mark.svg" width="44" heigh
 let snd=true;try{snd=localStorage.getItem('souki_snd')!=='0'}catch(e){}
 let AC;
 function tone(f1,f2,d,g,at=0,type='sine'){if(!snd)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=AC||new C();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),v=AC.createGain(),t0=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(f2,t0+d);v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.006);v.gain.exponentialRampToValueAtTime(.0001,t0+d+.025);o.connect(v);v.connect(AC.destination);o.start(t0);o.stop(t0+d+.035)}catch(e){}}
-const tick=()=>{tone(520,410,.018,.006);tone(760,620,.022,.003,0.018,'triangle')};
-const chime=()=>{tone(392,392,.16,.018);tone(523.25,523.25,.22,.018,.11)};
+const tick=()=>{tone(440,360,.028,.0042);tone(660,520,.032,.0022,.018,'triangle')};
+const chime=()=>{tone(392,392,.18,.012);tone(493.88,493.88,.24,.012,.09);tone(587.33,587.33,.28,.009,.18)};
 let toastT;function toast(m,k){const e=$('#toast');e.textContent=m;e.className='show'+(k==='err'?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>e.className='',2400)}
 function copyText(s){return(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()})}
 const slugify=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ًͯ-ٟ]/g,'').replace(/[^\p{L}\p{N}]+/g,'-').replace(/^-+|-+$/g,'');
@@ -552,7 +560,7 @@ function shell(inner){
   return`<header class="hdr"><div class="wrap hdr-in">
     <a class="brand" href="#home" id="logo">${LOGO}<span class="bn"><b>Souki Store</b><small>سوقي ستور</small></span></a>
     <div class="hr"><button class="snd ${snd?'':'off'}" data-act="snd" aria-label="Sound" aria-pressed="${snd}">${snd?IC.vol:IC.mute}</button><div class="lang" role="group" aria-label="Language">${['ar','fr','en'].map(l=>`<button data-act="lang" data-v="${l}" class="${l===lang?'on':''}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join('')}</div></div>
-  </div></header>${S.settings.showAnnouncement&&an?`<div class="annc" role="status"><span class="annc-track">✨ ${esc(an)} ✨</span></div>`:''}
+  </div></header>${S.settings.showAnnouncement&&an?`<div class="annc" role="status"><span class="annc-track">📣 ${esc(an)}</span></div>`:''}
   <main>${inner}</main>
   <footer class="ftr"><div class="wrap">
     <div class="brand">${LOGO}<span class="bn"><b>Souki Store</b><small>سوقي ستور</small></span></div>
@@ -610,13 +618,13 @@ function reviewSection(product){
       <div class="review-score"><strong>${average}</strong><div><div class="stars" aria-label="${average} من 5">${count?'★'.repeat(Math.round(Number(average)))+'☆'.repeat(5-Math.round(Number(average))):'☆☆☆☆☆'}</div><small class="review-meta">${count} ${count===1?'تقييم':'تقييمات'}</small></div></div>
     </div>
     ${count?`<div class="rating-bars" aria-label="توزيع التقييمات">${distribution.map(row=>`<div class="rating-row"><span>${row.star} ★</span><span class="rating-track"><i style="width:${Math.round(row.count/count*100)}%"></i></span><span>${row.count}</span></div>`).join('')}</div>`:''}
-    <div class="review-list">${reviews.map(r=>`<article class="review-item"><div class="review-item-head"><div><b>${esc(r.name)}</b>${r.city?` <span class="review-meta">· ${esc(r.city)}</span>`:''} ${r.verifiedPurchase?'<span class="verified-tag">مشتري مؤكد</span>':''}</div>${stars(Number(r.rating))}</div><p>${esc(r.comment)}</p></article>`).join('')}</div>
+    <div class="review-list">${reviews.map(r=>`<article class="review-item"><div class="review-item-head"><div><b>${esc(r.name||'زبون')}</b>${r.city?` <span class="review-meta">· ${esc(r.city)}</span>`:''} ${r.verifiedPurchase?'<span class="verified-tag">مشتري مؤكد</span>':''}</div>${stars(Number(r.rating))}</div>${r.comment?`<p>${esc(r.comment)}</p>`:''}</article>`).join('')}</div>
     <form class="review-form" id="reviewForm" data-product="${esc(product.id)}">
       <h3>أضف تقييمك</h3>
-      <div class="review-form-grid"><div><label for="review-name">الاسم</label><input id="review-name" name="name" maxlength="80" required autocomplete="name" placeholder="اسمك"></div>
+      <div class="review-form-grid"><div><label for="review-name">الاسم (اختياري)</label><input id="review-name" name="name" maxlength="80" autocomplete="name" placeholder="يمكنك تركه فارغًا"></div>
         <div><label for="review-rating">تقييمك</label><select id="review-rating" name="rating" required><option value="5">5 نجوم — ممتاز</option><option value="4">4 نجوم — جيد جدًا</option><option value="3">3 نجوم — جيد</option><option value="2">نجمتان</option><option value="1">نجمة واحدة</option></select></div>
         <div><label for="review-city">المدينة أو الولاية (اختياري)</label><input id="review-city" name="city" maxlength="80" placeholder="مثال: الجزائر العاصمة"></div>
-        <div><label for="review-comment">تعليقك</label><textarea id="review-comment" name="comment" maxlength="1000" required placeholder="شارك تجربتك بصدق"></textarea></div>
+        <div><label for="review-comment">تعليقك (اختياري)</label><textarea id="review-comment" name="comment" maxlength="1000" placeholder="شارك تجربتك إن أردت"></textarea></div>
       </div>
       <button class="btn btn-p btn-s" type="submit">إرسال التقييم</button>
       <p class="review-meta mt">${S.settings.reviewAutoPublish?'سيظهر تقييمك مباشرة بعد الإرسال.':'سيظهر تقييمك بعد مراجعته من إدارة المتجر.'} لا نعرض تقييمات تجريبية على أنها آراء حقيقية.</p>
@@ -734,8 +742,9 @@ async function submit(){
 async function submitReview(formElement){
   const data=new FormData(formElement),rating=Number(data.get('rating'));
   const review={productId:formElement.dataset.product,name:String(data.get('name')||'').trim(),city:String(data.get('city')||'').trim(),rating,comment:String(data.get('comment')||'').trim()};
-  if(review.name.length<2||review.name.length>80||review.city.length>80||!Number.isInteger(rating)||rating<1||rating>5||review.comment.length<3||review.comment.length>1000){
-    toast('تحقق من الاسم والتقييم والتعليق قبل الإرسال','err');return;
+  review.name=review.name||'زبون';
+  if(review.name.length>80||review.city.length>80||!Number.isInteger(rating)||rating<1||rating>5||review.comment.length>1000){
+    toast('تحقق من التقييم والحقول قبل الإرسال','err');return;
   }
   const button=formElement.querySelector('button[type="submit"]');if(button)button.disabled=true;
   try{
@@ -874,10 +883,10 @@ function reviewModal(r){
 }
 function saveReview(){
   const review=adm.re;
-  if(!review.name?.trim()||!review.productId||!review.comment?.trim()||!Number.isInteger(Number(review.rating))||Number(review.rating)<1||Number(review.rating)>5){
-    toast('أكمل الاسم والمنتج والتقييم والتعليق بشكل صحيح','err');return;
+  if(!review.productId||!Number.isInteger(Number(review.rating))||Number(review.rating)<1||Number(review.rating)>5){
+    toast('اختر المنتج وأدخل تقييمًا صحيحًا','err');return;
   }
-  review.name=review.name.trim();review.comment=review.comment.trim();review.city=(review.city||'').trim();
+  review.name=(review.name||'').trim()||'زبون';review.comment=(review.comment||'').trim();review.city=(review.city||'').trim();
   review.rating=Number(review.rating);review.status=['pending','approved','hidden'].includes(review.status)?review.status:'pending';
   review.createdAt=review.createdAt||new Date().toISOString();
   review.verifiedPurchase=review.verifiedPurchase===true;
@@ -1020,7 +1029,7 @@ document.addEventListener('change',async e=>{
   if(el.id==='plongin'){const files=[...el.files];toast('جارٍ رفع الصور الوصفية');for(const f of files){try{const u=await uploadMedia(f,'long');if(u)adm.pe.infographicUrlsText=[adm.pe.infographicUrlsText,u].filter(Boolean).join('\n')}catch(_){toast('تعذّرت قراءة الصورة','err')}}const field=$('[data-b="infographicUrlsText"]');if(field)field.value=adm.pe.infographicUrlsText;$('#plongimgs').innerHTML=pLongImgsHTML(adm.pe);el.value='';return}
   if(el.id==='pvidin'){const f=el.files[0];if(!f)return;toast('جارٍ رفع الفيديو');const u=await uploadMedia(f,'vid');if(u){adm.pe.videoFile=u;openModal(pModal(adm.pe));toast('تم رفع الفيديو')}el.value='';return}
   if(el.id==='imp'){const f=el.files[0];if(!f)return;try{const o=JSON.parse(await f.text());S={...defaults(),...o,settings:{...defaults().settings,...(o.settings||{})}};save();render();toast('تم استيراد البيانات')}catch(_){toast('ملف غير صالح','err')}}
-  if(el.id==='reviewImp'){const f=el.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text()),rows=Array.isArray(parsed)?parsed:parsed.reviews;if(!Array.isArray(rows)||rows.some(r=>!r||typeof r!=='object'||!S.products.some(p=>p.id===r.productId)||typeof r.name!=='string'||typeof r.comment!=='string'||!Number.isInteger(Number(r.rating))||Number(r.rating)<1||Number(r.rating)>5||!['pending','approved','hidden'].includes(r.status||'pending')))throw new Error('invalid');adm.importReviews=rows.map(r=>({...r,id:String(r.id||'review-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)),rating:Number(r.rating),status:r.status||'pending',verifiedPurchase:r.verifiedPurchase===true}));askConfirm('سيتم استبدال التقييمات الحالية بالملف المستورد. هل تريد المتابعة؟',()=>{S.reviews=adm.importReviews;adm.importReviews=null;save();refreshBody();toast('تم استيراد التقييمات')})}catch(_){adm.importReviews=null;toast('ملف تقييمات غير صالح','err')}el.value=''}
+  if(el.id==='reviewImp'){const f=el.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text()),rows=Array.isArray(parsed)?parsed:parsed.reviews;if(!Array.isArray(rows)||rows.some(r=>!r||typeof r!=='object'||!S.products.some(p=>p.id===r.productId)||(r.name!=null&&typeof r.name!=='string')||(r.comment!=null&&typeof r.comment!=='string')||!Number.isInteger(Number(r.rating))||Number(r.rating)<1||Number(r.rating)>5||!['pending','approved','hidden'].includes(r.status||'pending')))throw new Error('invalid');adm.importReviews=rows.map(r=>({...r,id:String(r.id||'review-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)),name:String(r.name||'زبون'),comment:String(r.comment||''),rating:Number(r.rating),status:r.status||'pending',verifiedPurchase:r.verifiedPurchase===true}));askConfirm('سيتم استبدال التقييمات الحالية بالملف المستورد. هل تريد المتابعة؟',()=>{S.reviews=adm.importReviews;adm.importReviews=null;save();refreshBody();toast('تم استيراد التقييمات')})}catch(_){adm.importReviews=null;toast('ملف تقييمات غير صالح','err')}el.value=''}
 });
 function drawLB(){
   const p=curP(),m=media(p),it=m[ui.li];if(!it)return;
