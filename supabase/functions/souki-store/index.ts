@@ -56,12 +56,27 @@ function publicRecord(record: Record<string, any> | null) {
   return {
     products: Array.isArray(record.products) ? record.products : [],
     categories: Array.isArray(record.categories) ? record.categories : [],
+    reviews: Array.isArray(record.reviews)
+      ? record.reviews.filter((review: any) => review?.status === "approved").map((review: any) => ({
+        id: review.id,
+        productId: review.productId,
+        name: review.name,
+        city: review.city ?? "",
+        rating: review.rating,
+        comment: review.comment,
+        createdAt: review.createdAt,
+        verifiedPurchase: review.verifiedPurchase === true,
+        status: "approved",
+      }))
+      : [],
     rates: record.rates ?? {},
     communes: record.communes ?? {},
     settings: {
       announce: record.settings?.announce ?? {},
       badges: record.settings?.badges ?? [],
       whatsapp: record.settings?.whatsapp ?? "",
+      showAnnouncement: record.settings?.showAnnouncement !== false,
+      reviewAutoPublish: record.settings?.reviewAutoPublish === true,
     },
   };
 }
@@ -134,6 +149,36 @@ Deno.serve(async (request) => {
         if (!isAdmin) return json({ error: "Unauthorized" }, 401);
         const sent = await notifyTelegram("✅ اختبار الاتصال من سوقي ستور");
         return sent ? json({ ok: true }) : json({ error: "إعدادات تيليغرام غير مكتملة أو تعذّر الإرسال." }, 503);
+      }
+      if (body?.action === "review" && body.review && typeof body.review === "object") {
+        const record = await readRecord();
+        if (!record) return json({ error: "Store is not configured yet" }, 503);
+        const input = body.review;
+        const product = record.products?.find((item: any) => item.id === input.productId);
+        const rating = Number(input.rating);
+        if (
+          !product || !validText(input.name, 80) ||
+          !Number.isInteger(rating) || rating < 1 || rating > 5 ||
+          !validText(input.comment, 1000) || input.comment.trim().length < 3 ||
+          (input.city != null && (typeof input.city !== "string" || input.city.length > 80))
+        ) {
+          return json({ error: "تحقّق من المنتج والاسم والتقييم والتعليق." }, 400);
+        }
+        const review = {
+          id: `review-${crypto.randomUUID()}`,
+          productId: product.id,
+          name: input.name.trim(),
+          city: typeof input.city === "string" ? input.city.trim() : "",
+          rating,
+          comment: input.comment.trim(),
+          status: record.settings?.reviewAutoPublish === true ? "approved" : "pending",
+          verifiedPurchase: false,
+          createdAt: new Date().toISOString(),
+        };
+        record.reviews = Array.isArray(record.reviews) ? record.reviews : [];
+        record.reviews.unshift(review);
+        await writeRecord(record);
+        return json({ review });
       }
       if (body?.action !== "order" || !body.order || typeof body.order !== "object") {
         return json({ error: "Invalid request" }, 400);
