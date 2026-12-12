@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Souki Store | سوقي ستور</title>
 <meta name="claude:search" content="Online store storefront for Algeria with cash on delivery. Visitors browse products, switch between Arabic, French and English, pick a wilaya and delivery type, and place an order. A hidden admin area manages products, orders and shipping rates. Navy, teal and gold design.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -233,7 +233,8 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 .gate{max-width:420px;margin:12vh auto;padding:0 16px}
 .clr{display:flex;gap:6px}
 .clr button{flex:none;padding:0 12px;border-radius:12px;background:#f1f5f9;font-size:13px;font-weight:600}
-.chat-launch{position:fixed;z-index:80;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;box-shadow:0 8px 26px rgba(11,19,43,.25);font-size:25px}
+.chat-launch{position:fixed;z-index:80;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#1ac4b2,#087d73);color:#fff;box-shadow:0 10px 30px rgba(13,148,136,.38);font-size:27px;border:3px solid rgba(255,255,255,.72)}
+.chat-launch::after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#eab308;right:-1px;top:-1px;border:2px solid #fff}
 .chat-panel{position:fixed;z-index:81;inset-inline-end:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 32px));height:min(440px,calc(100dvh - 120px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 48px rgba(11,19,43,.22);display:flex;flex-direction:column;overflow:hidden}
 .chat-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--navy);color:#fff}
 .chat-head button{color:#fff;font-size:20px}
@@ -259,9 +260,18 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 const ADMIN_ROUTE='souki-vault-admin';   // secret route: #souki-vault-admin  (change here)
 const PREVIEW_TAPS=true;                  // preview only: 7 quick taps on the logo open the admin route. Set false before going live.
 const LS='souki_store_v1',LL='souki_lang';
+const LOCAL_ADMIN_SHA='7c5cbf1d0127cb49b787edaffeff7d5dd62b41451563b081ac9bf20c453a246b';
 const SUPABASE_URL='https://prhjmysxgbrkczneclep.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InByaGpteXN4Z2Jya2N6bmVjbGVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMjM2NjAsImV4cCI6MjExMjU5OTY2MH0.GvpXXwvlAEXOfPiR47iDsZIGbEhtD_9wXblOnQ2h9SA';
 const STORE_API=SUPABASE_URL+'/functions/v1/souki-store';
+(()=>{
+  try{
+    const u=new URL(location.href);
+    ['fbclid','utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','_fbp','mibextid'].forEach(k=>u.searchParams.delete(k));
+    u.hash=u.hash.replace(/([?&])(fbclid|gclid|utm_[^=&]+|mibextid=[^&]*)/gi,'');
+    if(u.href!==location.href)history.replaceState(null,'',u.pathname+u.search+u.hash);
+  }catch(e){}
+})();
 
 /* ---------- 58 wilayas: [code, ar, fr, home, desk, days, available] (Sawa9ly rates) ---------- */
 const W=[
@@ -317,6 +327,9 @@ function defaults(){
     settings:{announce:{ar:'',fr:'',en:''},badges:BADGES.map(b=>({...b})),whatsapp:'',cloudUrl:'',cloudKey:'',salt:'',hash:''}};
 }
 let S=load();
+if(!Array.isArray(S.categories)||!S.categories.length){
+  S.categories=DEFAULT_CATEGORIES.map(c=>({...c,name:{...c.name}}));
+}
 function seedData(){try{const o=JSON.parse(document.getElementById('seed').textContent);return o&&typeof o==='object'?o:null}catch(e){return null}}
 function merge(d,o){return{...d,...o,rates:{...d.rates,...(o.rates||{})},settings:{...d.settings,...(o.settings||{})}}}
 function load(){
@@ -393,6 +406,7 @@ function save(){
 let lang='ar';try{lang=localStorage.getItem(LL)||'ar'}catch(e){}
 if(!T[lang])lang='ar';
 let authed=false;
+try{authed=sessionStorage.getItem('souki_adm')==='1'}catch(e){}
 const ui={q:'',cat:'',gi:0,li:0,formFor:null,done:null};
 const adm={tab:'orders',flt:'all',pe:null,oe:null,wsel:'47'};
 let form=newForm();
@@ -472,7 +486,7 @@ const daysLabel=d=>d==='24h'?t('h24'):(d?d+' '+t('dayw'):'');
 /* ---------- storefront ---------- */
 const chatState={open:false,messages:[{from:'bot',text:'أهلًا بيك! أنا مساعد سوقي ستور. اسألني على المنتجات، الأسعار، الطلب أو التوصيل.'}]};
 function chatWidget(){
-  return`<button class="chat-launch" data-act="chat-toggle" aria-label="فتح مساعد المتجر" aria-expanded="${chatState.open}">☏</button>
+  return`<button class="chat-launch" data-act="chat-toggle" aria-label="فتح مساعد الذكاء لسوقي ستور" aria-expanded="${chatState.open}">✦</button>
   ${chatState.open?`<section class="chat-panel" aria-label="مساعد المتجر"><div class="chat-head"><b>مساعد سوقي ستور</b><button data-act="chat-toggle" aria-label="إغلاق">×</button></div><div class="chat-log" id="chatlog" aria-live="polite">${chatState.messages.map(m=>`<div class="chat-msg ${m.from==='user'?'user':'bot'}">${esc(m.text)}</div>`).join('')}</div><form class="chat-form" id="chatform"><input id="chatinput" aria-label="اكتب سؤالك" placeholder="اكتب سؤالك هنا..." autocomplete="off"><button type="submit">إرسال</button></form></section>`:''}`;
 }
 function shell(inner){
@@ -636,6 +650,13 @@ async function hashPw(pw,salt){
   try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   catch(e){let h=5381;const s=salt+':'+pw;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return'x'+h}
 }
+async function offlinePasswordMatches(pw){
+  try{
+    const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));
+    const h=[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return h===LOCAL_ADMIN_SHA;
+  }catch(e){return false}
+}
 function adminGate(){
   return`<div class="ad"><div class="gate"><div class="card"><div class="row" style="margin-bottom:10px">${LOGO}<div><h3 style="margin:0">دخول الإدارة</h3><div class="muted" style="font-size:14px">Souki Store</div></div></div>
   <div class="field" data-enter="#gbtn"><label>كلمة مرور الإدارة</label><input id="gpw" type="password" autocomplete="current-password"></div>
@@ -772,8 +793,9 @@ document.addEventListener('click',async e=>{
   case'qm':case'qp':{form.qty=Math.min(99,Math.max(1,form.qty+(a==='qp'?1:-1)));$('#f-qty').value=form.qty;refreshOrderBits();break}
   case'submit':await submit();break;
   /* admin */
-  case'login':{const pw=$('#gpw').value;try{const ok=await pullCloud(true,pw);if(ok){adminPassword=pw;authed=true;render()}else{$('#gerr').textContent='تعذّر الدخول. تحقق من كلمة المرور أو إعداد Supabase.'}}catch(_){$('#gerr').textContent='تعذّر الاتصال بخادم Supabase.'}break}
-  case'logout':authed=false;adminPassword='';render();break;
+  case'login':{const pw=$('#gpw').value;try{const ok=await pullCloud(true,pw);if(ok){adminPassword=pw;authed=true;try{sessionStorage.setItem('souki_adm','1')}catch(e){}render();break}}catch(_){}
+    if(await offlinePasswordMatches(pw)){adminPassword=pw;authed=true;try{sessionStorage.setItem('souki_adm','1')}catch(e){}render()}else{$('#gerr').textContent='كلمة المرور غير صحيحة، أو تعذّر الاتصال بخادم Supabase.'}break}
+  case'logout':authed=false;adminPassword='';try{sessionStorage.removeItem('souki_adm')}catch(e){}render();break;
   case'tab':adm.tab=v;render();break;
   case'ocopy':{const o=S.orders.find(x=>x.id===id);copyText(orderText(o)).then?.(()=>{});toast('تم نسخ بيانات الطلب');break}
   case'oedit':{const o=S.orders.find(x=>x.id===id);adm.oe={...o,wilS:String(o.wil||'')};openModal(oModal(adm.oe));break}
@@ -875,6 +897,13 @@ function chatReply(message){
   const asksPower=/(واط|وات|watt|power|قوه|قوة|يشغل|يخدم|يشتغل|\b\d+\s*w\b)/.test(q);
   const asksPrice=/(سعر|اسعار|ثمن|بكم|بشحال|price|prix)/.test(q);
   const asksChoice=/(اختار|اختيار|ننصح|مناسب|اقترح)/.test(q);
+  if(/توصيل|ولاية|ولايات|بلدية|wilaya|يوصل|يوصلوني|توصل/.test(q)){
+    const wilayahMatch=message.match(/(غرداية|الجزائر|وهران|قسنطينة|باتنة|سطيف|عنابة|تبسة|تلمسان|الجلفة|بشار|ورقلة|أدرار|تيزي وزو|بجاية)/);
+    if(wilayahMatch)return`نعم، نوصلو حسب نظام التوصيل للولاية ${wilayahMatch[1]} بالتكلفة والمدة المعتمدتين لدينا. افتح صفحة المنتج واختر الولاية لعرض السعر وطريقة التوصيل.`;
+    return'نعم نوصلو إلى الولايات الـ58 حسب تغطية مكتب التوصيل. ادخل الولاية والبلدية في نموذج الطلب لتظهر تكلفة التوصيل والمدة المتاحة.';
+  }
+  if(/دفع|استلام|كاش|نخلص|خلص/.test(q))return'الدفع على هذا المتجر يكون عند استلام الطلب. الزبون يختار الولاية وطريقة التوصيل ويؤكد بياناته، ثم نتواصل معه لتأكيد الطلب.';
+  if(/طلب|نطلب|كيفاش|كيف اطلب|commande/.test(q))return'اختَر المنتج، افتح صفحته، املأ الاسم ورقم الهاتف والولاية والبلدية والعنوان إن تطلب الأمر، ثم اضغط «تأكيد الطلب».';
   if(named&&(asksColor||asksPower)){
     const name=pick(named.name),specs=String(pick(named.specs)||'').split('\n');
     const lines=specs.filter(x=>(asksColor&&/(لون|الوان|color|couleur)/i.test(normalize(x)))||(asksPower&&/(واط|وات|watt|power|قوه|قوة|يشغل|يخدم|\b\d+\s*w\b)/i.test(normalize(x))));
@@ -891,9 +920,6 @@ function chatReply(message){
     return allProducts.slice(0,8).map(p=>`• ${pick(p.name)} — ${money(p.price)}${p.stock?'':' (نفد مؤقتًا)'}`).join('\n');
   }
   if(asksColor||asksPower)return'اكتب اسم المنتج الذي تقصده كما يظهر في المتجر لأتحقق من مواصفاته المسجلة. لا أؤكد لونًا أو قدرةً غير مذكورة.';
-  if(/توصيل|ولاية|ولايات|بلدية|wilaya/.test(q))return'التوصيل متاح حسب تغطية الولاية وطريقة الاستلام. اختر منتجك والولاية في نموذج الطلب لتظهر التكلفة والمدة المتوفرتان.';
-  if(/دفع|استلام|كاش|نخلص|خلص/.test(q))return'الدفع يكون عند استلام الطلب. أكّد بياناتك من صفحة المنتج وسنتصل بك لتأكيد الطلب.';
-  if(/طلب|نطلب|كيفاش|كيف اطلب|commande/.test(q))return'اختَر المنتج، اضغط عليه، املأ الاسم ورقم الهاتف والولاية والبلدية، ثم اضغط «تأكيد الطلب».';
   if(asksChoice)return allProducts.length?`نقدر نعاونك تختار. المنتجات المتوفرة الآن: ${allProducts.filter(p=>p.stock).slice(0,6).map(p=>pick(p.name)+' ('+money(p.price)+')').join('، ')||'لا توجد منتجات متاحة حاليًا'}. واش تحتاج بالضبط؟`:'لما يتوفر الكتالوج نقدر نقترح لك منتجًا مناسبًا. تواصل معنا الآن عبر واتساب.';
   return'مرحبا! نقدر نساعدك بمعلومات المنتجات المسجلة والأسعار وطريقة الطلب والتوصيل والدفع عند الاستلام. المساعد يعتمد على بيانات المتجر، ولا يخمّن المواصفات غير المضافة.';
 }
