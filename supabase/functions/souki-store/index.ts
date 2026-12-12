@@ -31,6 +31,13 @@ async function readRecord() {
 async function writeRecord(record: Record<string, unknown>) {
   const url = env("SUPABASE_URL");
   const key = env("SUPABASE_SERVICE_ROLE_KEY");
+  const cleanRecord = { ...record };
+  if (cleanRecord.settings && typeof cleanRecord.settings === "object") {
+    const settings = { ...(cleanRecord.settings as Record<string, unknown>) };
+    delete settings.tgToken;
+    delete settings.tgChat;
+    cleanRecord.settings = settings;
+  }
   const response = await fetch(`${url}/rest/v1/store_state?on_conflict=id`, {
     method: "POST",
     headers: {
@@ -39,7 +46,7 @@ async function writeRecord(record: Record<string, unknown>) {
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates,return=minimal",
     },
-    body: JSON.stringify([{ id: "main", record, updated_at: new Date().toISOString() }]),
+    body: JSON.stringify([{ id: "main", record: cleanRecord, updated_at: new Date().toISOString() }]),
   });
   if (!response.ok) throw new Error("Could not save store data");
 }
@@ -59,33 +66,35 @@ function publicRecord(record: Record<string, any> | null) {
   };
 }
 
+function adminRecord(record: Record<string, any> | null) {
+  if (!record) return {};
+  const settings = record.settings && typeof record.settings === "object"
+    ? { ...record.settings }
+    : {};
+  delete settings.tgToken;
+  delete settings.tgChat;
+  return { ...record, settings };
+}
+
 function validText(value: unknown, max: number) {
   return typeof value === "string" && value.trim().length > 0 && value.length <= max;
 }
 
-async function notifyTelegram(record: Record<string, any>, order: Record<string, any>) {
-  const token = record.settings?.tgToken;
-  const chat = record.settings?.tgChat;
-  if (typeof token !== "string" || !token || typeof chat !== "string" || !chat) return;
-  const lines = [
-    `🛒 طلب جديد ${order.id}`,
-    `الاسم: ${order.name}`,
-    `الهاتف: ${order.phone}`,
-    `المنتج: ${order.pname}`,
-    `الكمية: ${order.qty}`,
-    `المجموع: ${order.total}`,
-    `الولاية: ${order.wilName}`,
-    `البلدية: ${order.com}`,
-  ];
+async function notifyTelegram(text: string) {
+  const token = Deno.env.get("TELEGRAM_BOT_TOKEN");
+  const chat = Deno.env.get("TELEGRAM_CHAT_ID");
+  if (!token || !chat) return false;
   try {
     const response = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text: lines.join("\n") }),
+      body: JSON.stringify({ chat_id: chat, text }),
     });
-    if (!response.ok) console.error("Telegram order notification failed");
+    if (!response.ok) console.error("Telegram notification failed");
+    return response.ok;
   } catch (error) {
-    console.error("Telegram order notification failed", error);
+    console.error("Telegram notification failed", error);
+    return false;
   }
 }
 
@@ -96,7 +105,8 @@ Deno.serve(async (request) => {
 
   try {
     const url = new URL(request.url);
-    const isAdmin = request.headers.get("x-admin-password") === env("ADMIN_PASSWORD");
+    const adminPassword = Deno.env.get("ADMIN_PASSWORD");
+    const isAdmin = !!adminPassword && request.headers.get("x-admin-password") === adminPassword;
 
     if (request.method === "GET") {
       if (url.searchParams.get("admin") === "1" && !isAdmin) {
@@ -104,7 +114,7 @@ Deno.serve(async (request) => {
       }
       const record = await readRecord();
       return json({
-        record: url.searchParams.get("admin") === "1" ? record ?? {} : publicRecord(record),
+        record: url.searchParams.get("admin") === "1" ? adminRecord(record) : publicRecord(record),
       });
     }
 
@@ -120,6 +130,11 @@ Deno.serve(async (request) => {
 
     if (request.method === "POST") {
       const body = await request.json();
+      if (body?.action === "telegram_test") {
+        if (!isAdmin) return json({ error: "Unauthorized" }, 401);
+        const sent = await notifyTelegram("✅ اختبار الاتصال من سوقي ستور");
+        return sent ? json({ ok: true }) : json({ error: "إعدادات تيليغرام غير مكتملة أو تعذّر الإرسال." }, 503);
+      }
       if (body?.action !== "order" || !body.order || typeof body.order !== "object") {
         return json({ error: "Invalid request" }, 400);
       }
@@ -170,8 +185,17 @@ Deno.serve(async (request) => {
       record.orders = Array.isArray(record.orders) ? record.orders : [];
       record.orders.unshift(order);
       await writeRecord(record);
-      await notifyTelegram(record, order);
-      return json({ order, seq: record.seq });
+      const notificationSent = await notifyTelegram([
+        `🛒 طلب جديد ${order.id}`,
+        `الاسم: ${order.name}`,
+        `الهاتف: ${order.phone}`,
+        `المنتج: ${order.pname}`,
+        `الكمية: ${order.qty}`,
+        `المجموع: ${order.total}`,
+        `الولاية: ${order.wilName}`,
+        `البلدية: ${order.com}`,
+      ].join("\n"));
+      return json({ order, seq: record.seq, notificationSent });
     }
 
     return json({ error: "Method not allowed" }, 405);
