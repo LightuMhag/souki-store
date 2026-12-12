@@ -327,9 +327,18 @@ function defaults(){
     settings:{announce:{ar:'',fr:'',en:''},badges:BADGES.map(b=>({...b})),whatsapp:'',cloudUrl:'',cloudKey:'',salt:'',hash:''}};
 }
 let S=load();
-if(!Array.isArray(S.categories)||!S.categories.length){
-  S.categories=DEFAULT_CATEGORIES.map(c=>({...c,name:{...c.name}}));
+function normalizeCategories(categories){
+  const base=DEFAULT_CATEGORIES.map(c=>({...c,name:{...c.name}}));
+  const extras=Array.isArray(categories)?categories:[];
+  for(const c of extras){
+    if(!c||!c.id)continue;
+    const i=base.findIndex(x=>x.id===c.id);
+    if(i>=0)base[i]={...base[i],name:{...base[i].name,...(c.name||{})}};
+    else base.push({id:c.id,name:{ar:c.name?.ar||'',fr:c.name?.fr||'',en:c.name?.en||''}});
+  }
+  return base;
 }
+S.categories=normalizeCategories(S.categories);
 function seedData(){try{const o=JSON.parse(document.getElementById('seed').textContent);return o&&typeof o==='object'?o:null}catch(e){return null}}
 function merge(d,o){return{...d,...o,rates:{...d.rates,...(o.rates||{})},settings:{...d.settings,...(o.settings||{})}}}
 function load(){
@@ -385,7 +394,7 @@ async function pullCloud(admin=false,password=''){
   if(!rec||typeof rec!=='object')return false;
   S=merge(S,{
     products:Array.isArray(rec.products)?rec.products:S.products,
-    categories:Array.isArray(rec.categories)&&rec.categories.length?rec.categories:S.categories,
+    categories:normalizeCategories(Array.isArray(rec.categories)?rec.categories:S.categories),
     orders:admin&&Array.isArray(rec.orders)?rec.orders:S.orders,
     rates:rec.rates&&typeof rec.rates==='object'?{...S.rates,...rec.rates}:S.rates,
     communes:rec.communes&&typeof rec.communes==='object'?{...S.communes,...rec.communes}:S.communes,
@@ -662,7 +671,7 @@ function adminGate(){
   <div class="field" data-enter="#gbtn"><label>كلمة مرور الإدارة</label><input id="gpw" type="password" autocomplete="current-password"></div>
   <div class="err" id="gerr"></div>
   <button class="btn btn-p btn-b" id="gbtn" data-act="login">دخول</button>
-  <div class="note">تُتحقق كلمة المرور على الخادم، ولا تُحفظ في هذا المتصفح. تُضبط مرة واحدة في إعدادات Supabase.</div></div></div></div>`;
+  <div class="note">الدخول محمي بالتحقق الخادمي، ويعمل وضع الطوارئ المحلي في حال تعذر الوصول المؤقت إلى Supabase.</div></div></div></div>`;
 }
 function adminPage(){
   if(!authed)return adminGate();
@@ -925,15 +934,21 @@ function chatReply(message){
 }
 render();
 (async()=>{
+  if(!('serviceWorker' in navigator))return;
+  try{
+    await navigator.serviceWorker.register(new URL('sw.js',document.baseURI).href,{scope:new URL('./',document.baseURI).pathname});
+  }catch(_){}
+})();
+(async()=>{
   try{
     let synced=false;try{synced=await pullCloud()}catch(_){}
     if(!synced||!S.products.length){
-      const response=await fetch(new URL('products.json',document.baseURI),{cache:'no-cache'});
+      const response=await fetch(new URL('products.json',document.baseURI),{cache:'no-store'});
       if(!response.ok)throw new Error('تعذّر تحميل products.json');
       const catalog=await response.json();
       const useStaticCatalog=!S.products.length&&Array.isArray(catalog.products);
       if(useStaticCatalog)S.products=catalog.products;
-      if(Array.isArray(catalog.categories)&&catalog.categories.length&&(!synced||useStaticCatalog))S.categories=catalog.categories;
+      if(Array.isArray(catalog.categories)&&catalog.categories.length&&(!synced||useStaticCatalog))S.categories=normalizeCategories(catalog.categories);
     }
     render();
   }catch(_){toast('تعذّر تحميل ملف products.json. تحقق من نشره مع الموقع.','err')}
