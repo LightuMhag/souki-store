@@ -22,7 +22,7 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 .mt{margin-top:8px}
 
 /* announcement + header */
-.annc{background:var(--teal);color:#fff;text-align:center;font-size:14px;padding:7px 16px;font-weight:500}
+.annc{background:linear-gradient(100deg,#0f766e,#0d9488);color:#fff;text-align:center;font-size:14px;padding:9px 16px;font-weight:600;letter-spacing:.01em}
 .hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(248,250,252,.72);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(11,19,43,.08)}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;-webkit-tap-highlight-color:transparent}
@@ -245,6 +245,51 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 .chat-form input{min-width:0;flex:1;border:1px solid var(--line);border-radius:999px;padding:9px 13px}
 .chat-form button{background:var(--teal);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700}
+.brand-mark{width:44px;height:44px;flex:none;filter:drop-shadow(0 5px 9px rgba(11,19,43,.12))}
+.hdr-in .brand-mark{width:42px;height:42px}
+.hero{border-radius:0 0 0 56px;background:radial-gradient(ellipse at 82% 18%,rgba(13,148,136,.34),transparent 38%),linear-gradient(140deg,#0b132b 0%,#14214a 58%,#102d3a 100%)}
+.hero h1{max-width:16ch;letter-spacing:-.025em}
+.hero p{line-height:1.9}
+.sec{padding-top:46px}
+.chips{scroll-snap-type:x proximity}
+.chip{scroll-snap-align:start}
+.pc{border:1px solid rgba(11,19,43,.07);border-radius:22px;box-shadow:0 8px 25px -20px rgba(11,19,43,.7);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.pc:hover{transform:translateY(-5px);border-color:rgba(13,148,136,.35);box-shadow:0 18px 34px -24px rgba(11,19,43,.55)}
+.pc-img{border-radius:21px 21px 0 0}
+.pinfo h1{letter-spacing:-.02em}
+.gmain{border-radius:28px;box-shadow:0 20px 55px -34px rgba(11,19,43,.65)}
+.ocard{border:1px solid rgba(13,148,136,.17);border-top:3px solid var(--teal);border-radius:24px}
+.review-section{margin:30px 0 46px;padding:clamp(18px,4vw,30px);border:1px solid rgba(11,19,43,.08);border-radius:26px;background:linear-gradient(145deg,#fff,#f8fbfb);box-shadow:0 14px 40px -34px rgba(11,19,43,.35)}
+.review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.review-head h2{font-size:clamp(21px,4vw,28px)}
+.review-score{display:flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.review-score strong{font-size:26px;line-height:1}
+.stars{color:#d39b00;letter-spacing:2px;white-space:nowrap;direction:ltr}
+.rating-bars{display:grid;gap:5px;margin:18px 0;max-width:420px}
+.rating-row{display:grid;grid-template-columns:34px 1fr 30px;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.rating-track{height:7px;border-radius:99px;background:#e8edf2;overflow:hidden}
+.rating-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#eab308,#f6cf57)}
+.review-list{display:grid;gap:10px;margin:16px 0}
+.review-item{padding:14px 16px;border:1px solid rgba(11,19,43,.07);border-radius:17px;background:#fff}
+.review-item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.review-item p{margin-top:7px;white-space:pre-line}
+.review-meta{font-size:13px;color:var(--muted)}
+.verified-tag,.pending-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.verified-tag{background:#e8f5ee;color:#26714a}
+.pending-tag{background:#fff7de;color:#8a6500}
+.review-form{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.review-form h3{margin-bottom:12px}
+.review-form-grid{display:grid;gap:12px}
+.review-form input,.review-form select,.review-form textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.review-form textarea{min-height:84px;resize:vertical}
+.review-admin-card{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.review-admin-card .review-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.review-status{display:inline-flex;padding:2px 9px;border-radius:999px;background:#eef2f7;font-size:12px}
+.ad .tabs{overflow-x:auto}
+.reveal{animation:rise-in .42s both}
+@keyframes rise-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:720px){.review-form-grid{grid-template-columns:1fr 160px}.review-form-grid textarea{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <div id="app"></div>
@@ -260,7 +305,6 @@ h1,h2,h3{font-family:var(--hd);line-height:1.25;font-weight:700}
 const ADMIN_ROUTE='souki-vault-admin';   // secret route: #souki-vault-admin  (change here)
 const PREVIEW_TAPS=true;                  // preview only: 7 quick taps on the logo open the admin route. Set false before going live.
 const LS='souki_store_v1',LL='souki_lang';
-const LOCAL_ADMIN_SHA='7c5cbf1d0127cb49b787edaffeff7d5dd62b41451563b081ac9bf20c453a246b';
 const SUPABASE_URL='https://prhjmysxgbrkczneclep.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InByaGpteXN4Z2Jya2N6bmVjbGVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMjM2NjAsImV4cCI6MjExMjU5OTY2MH0.GvpXXwvlAEXOfPiR47iDsZIGbEhtD_9wXblOnQ2h9SA';
 const STORE_API=SUPABASE_URL+'/functions/v1/souki-store';
@@ -322,9 +366,9 @@ en:{heroTitle:'Carefully chosen products, delivered to you',heroSub:'Pick your p
 const pad=n=>String(n).padStart(2,'0');
 function defaults(){
   const rates={};W.forEach(([c,,,h,d,days,on])=>{rates[c]={home:h,desk:d,days,homeOn:!!on,deskOn:!!on}});
-  return{products:[],categories:DEFAULT_CATEGORIES.map(c=>({...c,name:{...c.name}})),orders:[],rates,seq:0,
+  return{products:[],categories:DEFAULT_CATEGORIES.map(c=>({...c,name:{...c.name}})),orders:[],reviews:[],rates,seq:0,
     communes:{47:['غرداية','القرارة','بريان','المتليلي','بنورة','العطف','ضاية بن ضحوة','سبسب','المنصورة']},
-    settings:{announce:{ar:'',fr:'',en:''},badges:BADGES.map(b=>({...b})),whatsapp:'',cloudUrl:'',cloudKey:'',salt:'',hash:''}};
+    settings:{announce:{ar:'',fr:'',en:''},showAnnouncement:true,reviewAutoPublish:false,badges:BADGES.map(b=>({...b})),whatsapp:'',cloudUrl:'',cloudKey:'',salt:'',hash:''}};
 }
 let S=load();
 function normalizeCategories(categories){
@@ -339,6 +383,7 @@ function normalizeCategories(categories){
   return base;
 }
 S.categories=normalizeCategories(S.categories);
+S.reviews=Array.isArray(S.reviews)?S.reviews:[];
 function seedData(){try{const o=JSON.parse(document.getElementById('seed').textContent);return o&&typeof o==='object'?o:null}catch(e){return null}}
 function merge(d,o){return{...d,...o,rates:{...d.rates,...(o.rates||{})},settings:{...d.settings,...(o.settings||{})}}}
 function load(){
@@ -375,7 +420,7 @@ function apiHeaders(password=''){
 }
 function cloudRecord(){
   const settings={...S.settings};delete settings.tgToken;delete settings.tgChat;
-  return{products:S.products,categories:S.categories,orders:S.orders,rates:S.rates,communes:S.communes,seq:S.seq,settings};
+  return{products:S.products,categories:S.categories,orders:S.orders,reviews:S.reviews,rates:S.rates,communes:S.communes,seq:S.seq,settings};
 }
 function pushCloud(){
   if(!authed||!adminPassword)return Promise.resolve(false);
@@ -396,6 +441,7 @@ async function pullCloud(admin=false,password=''){
     products:Array.isArray(rec.products)?rec.products:S.products,
     categories:normalizeCategories(Array.isArray(rec.categories)?rec.categories:S.categories),
     orders:admin&&Array.isArray(rec.orders)?rec.orders:S.orders,
+    reviews:Array.isArray(rec.reviews)?rec.reviews.filter(r=>admin||r.status==='approved'):S.reviews,
     rates:rec.rates&&typeof rec.rates==='object'?{...S.rates,...rec.rates}:S.rates,
     communes:rec.communes&&typeof rec.communes==='object'?{...S.communes,...rec.communes}:S.communes,
     seq:admin&&typeof rec.seq==='number'?rec.seq:S.seq,
@@ -415,9 +461,8 @@ function save(){
 let lang='ar';try{lang=localStorage.getItem(LL)||'ar'}catch(e){}
 if(!T[lang])lang='ar';
 let authed=false;
-try{authed=sessionStorage.getItem('souki_adm')==='1'}catch(e){}
 const ui={q:'',cat:'',gi:0,li:0,formFor:null,done:null};
-const adm={tab:'orders',flt:'all',pe:null,oe:null,wsel:'47'};
+const adm={tab:'orders',flt:'all',pe:null,oe:null,re:null,wsel:'47'};
 let form=newForm();
 function newForm(){return{name:'',phone:'',wil:'',com:'',com2:'',addr:'',dt:'home',qty:1,note:''}}
 
@@ -446,7 +491,7 @@ const IC={
 };
 const BIC=[IC.cash,IC.truck,IC.eye,IC.shield];
 const STAR=(s=40,sw=1.6,c='#EAB308')=>`<svg viewBox="0 0 40 40" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="${sw}" aria-hidden="true"><rect x="11" y="11" width="18" height="18"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/></svg>`;
-const LOGO=`<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0B132B"/><g fill="none" stroke="#EAB308" stroke-width="1.5"><rect x="11" y="11" width="18" height="18"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="3" fill="#0D9488"/></svg>`;
+const LOGO=`<img class="brand-mark" src="assets/souki-mark.svg" width="44" height="44" alt="">`;
 let snd=true;try{snd=localStorage.getItem('souki_snd')!=='0'}catch(e){}
 let AC;
 function tone(f1,f2,d,g,at=0,type='sine'){if(!snd)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=AC||new C();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),v=AC.createGain(),t0=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f1,t0);o.frequency.exponentialRampToValueAtTime(f2,t0+d);v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.006);v.gain.exponentialRampToValueAtTime(.0001,t0+d+.025);o.connect(v);v.connect(AC.destination);o.start(t0);o.stop(t0+d+.035)}catch(e){}}
@@ -501,11 +546,10 @@ function chatWidget(){
 function shell(inner){
   const an=pick(S.settings.announce);
   const wa=(S.settings.whatsapp||'').replace(/\D/g,'');
-  return`${an?`<div class="annc">${esc(an)}</div>`:''}
-  <header class="hdr"><div class="wrap hdr-in">
+  return`<header class="hdr"><div class="wrap hdr-in">
     <a class="brand" href="#home" id="logo">${LOGO}<span class="bn"><b>Souki Store</b><small>سوقي ستور</small></span></a>
     <div class="hr"><button class="snd ${snd?'':'off'}" data-act="snd" aria-label="Sound" aria-pressed="${snd}">${snd?IC.vol:IC.mute}</button><div class="lang" role="group" aria-label="Language">${['ar','fr','en'].map(l=>`<button data-act="lang" data-v="${l}" class="${l===lang?'on':''}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join('')}</div></div>
-  </div></header>
+  </div></header>${S.settings.showAnnouncement&&an?`<div class="annc" role="status">${esc(an)}</div>`:''}
   <main>${inner}</main>
   <footer class="ftr"><div class="wrap">
     <div class="brand">${LOGO}<span class="bn"><b>Souki Store</b><small>سوقي ستور</small></span></div>
@@ -529,7 +573,8 @@ function chipsHTML(){
 function card(p){
   const off=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
   const img=Array.isArray(p.images)?p.images[0]:'';
-  return`<a class="pc ${p.stock?'':'so'}" href="#p-${p.id}"><div class="pc-img">${img?`<img loading="lazy" src="${esc(img)}" alt="${esc(pick(p.name))}">`:`<div class="ph" style="width:100%;height:100%">${STAR(54,1.2,'#b6c0d4')}</div>`}${!p.stock?`<span class="bdg out">${t('out')}</span>`:off?`<span class="bdg off" dir="ltr">-${off}%</span>`:''}</div><div class="pc-b"><h3>${esc(pick(p.name))}</h3><div class="pr"><b>${money(p.price)}</b>${off?`<s>${money(p.old)}</s>`:''}</div></div></a>`;
+  const summary=reviewSummary(p.id);
+  return`<a class="pc ${p.stock?'':'so'}" href="#p-${p.id}"><div class="pc-img">${img?`<img loading="lazy" src="${esc(img)}" alt="${esc(pick(p.name))}">`:`<div class="ph" style="width:100%;height:100%">${STAR(54,1.2,'#b6c0d4')}</div>`}${!p.stock?`<span class="bdg out">${t('out')}</span>`:off?`<span class="bdg off" dir="ltr">-${off}%</span>`:''}</div><div class="pc-b"><h3>${esc(pick(p.name))}</h3>${summary.count?`<div class="stars" aria-label="تقييم ${summary.average} من 5">★ ${summary.average} <span class="review-meta">(${summary.count})</span></div>`:''}<div class="pr"><b>${money(p.price)}</b>${off?`<s>${money(p.old)}</s>`:''}</div></div></a>`;
 }
 function renderGrid(){
   const g=$('#grid'),c=$('#chips');if(!g)return;
@@ -545,6 +590,35 @@ function galleryHTML(p){
   const i=Math.min(ui.gi,m.length-1),it=m[i];
   return(it.t==='img'?`<div class="gmain" data-act="glb" data-i="${i}" role="button" tabindex="0" aria-label="${t('zoom')}"><img src="${esc(it.src)}" alt="${esc(pick(p.name))}"><span class="zoomhint">${IC.search}</span></div>`:`<div class="gmain vd">${vidEl(it.src)}</div>`)+
   (m.length>1?`<div class="gthumbs">${m.map((x,j)=>`<button class="th ${j===i?'on':''}" data-act="gth" data-i="${j}" aria-label="${j+1}">${x.t==='img'?`<img src="${esc(x.src)}" alt="">`:IC.play}</button>`).join('')}</div>`:'');
+}
+function reviewsFor(productId){
+  return(Array.isArray(S.reviews)?S.reviews:[]).filter(r=>r.productId===productId&&r.status==='approved'&&Number.isInteger(Number(r.rating))&&Number(r.rating)>=1&&Number(r.rating)<=5);
+}
+function reviewSummary(productId){
+  const reviews=reviewsFor(productId),count=reviews.length;
+  return{reviews,count,average:count?(reviews.reduce((sum,r)=>sum+Number(r.rating),0)/count).toFixed(1):'—'};
+}
+function reviewSection(product){
+  const {reviews,count,average}=reviewSummary(product.id);
+  const distribution=[5,4,3,2,1].map(star=>({star,count:reviews.filter(r=>Number(r.rating)===star).length}));
+  const stars=rating=>`<span class="stars" aria-label="${rating} من 5">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</span>`;
+  return`<section class="review-section" aria-labelledby="review-title">
+    <div class="review-head"><div><h2 id="review-title">آراء الزبائن</h2><p class="review-meta">${count?'تقييمات منشورة بعد المراجعة':'لا توجد تقييمات منشورة لهذا المنتج بعد'}</p></div>
+      <div class="review-score"><strong>${average}</strong><div><div class="stars" aria-label="${average} من 5">${count?'★'.repeat(Math.round(Number(average)))+'☆'.repeat(5-Math.round(Number(average))):'☆☆☆☆☆'}</div><small class="review-meta">${count} ${count===1?'تقييم':'تقييمات'}</small></div></div>
+    </div>
+    ${count?`<div class="rating-bars" aria-label="توزيع التقييمات">${distribution.map(row=>`<div class="rating-row"><span>${row.star} ★</span><span class="rating-track"><i style="width:${Math.round(row.count/count*100)}%"></i></span><span>${row.count}</span></div>`).join('')}</div>`:''}
+    <div class="review-list">${reviews.map(r=>`<article class="review-item"><div class="review-item-head"><div><b>${esc(r.name)}</b>${r.city?` <span class="review-meta">· ${esc(r.city)}</span>`:''} ${r.verifiedPurchase?'<span class="verified-tag">مشتري مؤكد</span>':''}</div>${stars(Number(r.rating))}</div><p>${esc(r.comment)}</p></article>`).join('')}</div>
+    <form class="review-form" id="reviewForm" data-product="${esc(product.id)}">
+      <h3>أضف تقييمك</h3>
+      <div class="review-form-grid"><div><label for="review-name">الاسم</label><input id="review-name" name="name" maxlength="80" required autocomplete="name" placeholder="اسمك"></div>
+        <div><label for="review-rating">تقييمك</label><select id="review-rating" name="rating" required><option value="5">5 نجوم — ممتاز</option><option value="4">4 نجوم — جيد جدًا</option><option value="3">3 نجوم — جيد</option><option value="2">نجمتان</option><option value="1">نجمة واحدة</option></select></div>
+        <div><label for="review-city">المدينة أو الولاية (اختياري)</label><input id="review-city" name="city" maxlength="80" placeholder="مثال: الجزائر العاصمة"></div>
+        <div><label for="review-comment">تعليقك</label><textarea id="review-comment" name="comment" maxlength="1000" required placeholder="شارك تجربتك بصدق"></textarea></div>
+      </div>
+      <button class="btn btn-p btn-s" type="submit">إرسال التقييم</button>
+      <p class="review-meta mt">${S.settings.reviewAutoPublish?'سيظهر تقييمك مباشرة بعد الإرسال.':'سيظهر تقييمك بعد مراجعته من إدارة المتجر.'} لا نعرض تقييمات تجريبية على أنها آراء حقيقية.</p>
+    </form>
+  </section>`;
 }
 function calc(p){
   const r=S.rates[form.wil];let ok=false,ship=null;
@@ -602,8 +676,9 @@ function productPage(id){
    ${d?`<p class="dsc">${esc(d)}</p>`:''}
    ${fs.length?`<h3 style="margin-top:18px;font-size:18px">${t('feats')}</h3><ul class="ft">${fs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    ${specs?`<h3 style="margin-top:18px;font-size:18px">المواصفات</h3><p class="dsc">${esc(specs)}</p>`:''}
+   ${longImages.length?`<section class="long-images"><h2>${lang==='ar'?'صور ومعلومات المنتج':lang==='fr'?'Images et détails du produit':'Product details and images'}</h2>${longImages.map((src,i)=>`<img src="${esc(safeUrl(src))}" alt="${esc(pick(p.name))} — ${i+1}" loading="lazy" decoding="async">`).join('')}</section>`:''}
    <div class="ocard" id="ocard">${orderCard(p)}</div></div></div>
-  ${longImages.length?`<section class="long-images"><h2>${lang==='ar'?'صور ومعلومات المنتج':lang==='fr'?'Images et détails du produit':'Product details and images'}</h2>${longImages.map((src,i)=>`<img src="${esc(safeUrl(src))}" alt="${esc(pick(p.name))} — ${i+1}" loading="lazy" decoding="async">`).join('')}</section>`:''}
+  ${reviewSection(p)}
   </div><div style="height:48px"></div>`;
 }
 function refreshOrderBits(){
@@ -653,33 +728,46 @@ async function submit(){
     if(j.notificationSent===false)toast('تم استلام الطلب، لكن تعذّر إرسال إشعار تيليغرام. راجع إعدادات الخادم.','err');
   }catch(e){toast(e.message||'تعذّر الاتصال بالخادم. لم يتم إرسال الطلب.','err')}
 }
+async function submitReview(formElement){
+  const data=new FormData(formElement),rating=Number(data.get('rating'));
+  const review={productId:formElement.dataset.product,name:String(data.get('name')||'').trim(),city:String(data.get('city')||'').trim(),rating,comment:String(data.get('comment')||'').trim()};
+  if(review.name.length<2||review.name.length>80||review.city.length>80||!Number.isInteger(rating)||rating<1||rating>5||review.comment.length<3||review.comment.length>1000){
+    toast('تحقق من الاسم والتقييم والتعليق قبل الإرسال','err');return;
+  }
+  const button=formElement.querySelector('button[type="submit"]');if(button)button.disabled=true;
+  try{
+    const response=await fetch(STORE_API,{method:'POST',headers:apiHeaders(),body:JSON.stringify({action:'review',review})});
+    const result=await response.json();
+    if(!response.ok||!result.review)throw new Error(result.error||'تعذّر إرسال التقييم. حاول مرة أخرى.');
+    formElement.reset();
+    if(result.review.status==='approved'){
+      S.reviews.unshift(result.review);render();toast('تم نشر تقييمك، شكرًا لمشاركتك');
+    }else{
+      toast('وصل تقييمك وسيظهر بعد مراجعته، شكرًا لك');
+    }
+  }catch(error){toast(error.message||'تعذّر الاتصال بالخادم. لم يتم إرسال التقييم.','err')}
+  finally{if(button&&button.isConnected)button.disabled=false}
+}
 
 /* ---------- admin ---------- */
 async function hashPw(pw,salt){
   try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pw));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   catch(e){let h=5381;const s=salt+':'+pw;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return'x'+h}
 }
-async function offlinePasswordMatches(pw){
-  try{
-    const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pw));
-    const h=[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('');
-    return h===LOCAL_ADMIN_SHA;
-  }catch(e){return false}
-}
 function adminGate(){
   return`<div class="ad"><div class="gate"><div class="card"><div class="row" style="margin-bottom:10px">${LOGO}<div><h3 style="margin:0">دخول الإدارة</h3><div class="muted" style="font-size:14px">Souki Store</div></div></div>
   <div class="field" data-enter="#gbtn"><label>كلمة مرور الإدارة</label><input id="gpw" type="password" autocomplete="current-password"></div>
   <div class="err" id="gerr"></div>
   <button class="btn btn-p btn-b" id="gbtn" data-act="login">دخول</button>
-  <div class="note">الدخول محمي بالتحقق الخادمي، ويعمل وضع الطوارئ المحلي في حال تعذر الوصول المؤقت إلى Supabase.</div></div></div></div>`;
+  <div class="note">يتطلب الدخول اتصالًا بخادم Supabase. لا توجد كلمة مرور احتياطية داخل الموقع العام.</div></div></div></div>`;
 }
 function adminPage(){
   if(!authed)return adminGate();
-  const tabs=[['orders','الطلبات',S.orders.filter(o=>o.status==='جديد').length],['products','المنتجات'],['cats','التصنيفات'],['ship','الشحن والبلديات'],['set','المحتوى والإعدادات']];
+  const tabs=[['orders','الطلبات',S.orders.filter(o=>o.status==='جديد').length],['products','المنتجات'],['reviews','التقييمات',S.reviews.filter(r=>r.status==='pending').length],['cats','التصنيفات'],['ship','الشحن والبلديات'],['set','المحتوى والإعدادات']];
   return`<div class="ad"><div class="ad-top"><div class="wrap"><div class="row">${LOGO}<b>لوحة إدارة سوقي ستور</b></div><div class="row"><a class="btn btn-o btn-s" href="#home" style="color:var(--ink)">المتجر</a><button class="btn btn-o btn-s" style="color:var(--ink)" data-act="logout">خروج</button></div></div></div>
   <div class="wrap"><div class="tabs">${tabs.map(x=>`<button class="tab ${adm.tab===x[0]?'on':''}" data-act="tab" data-v="${x[0]}">${x[1]}${x[2]?`<i>${x[2]}</i>`:''}</button>`).join('')}</div><div id="admBody">${adminBody()}</div></div></div>`;
 }
-function adminBody(){return({orders:admOrders,products:admProducts,cats:admCats,ship:admShip,set:admSet}[adm.tab]||admOrders)()}
+function adminBody(){return({orders:admOrders,products:admProducts,reviews:admReviews,cats:admCats,ship:admShip,set:admSet}[adm.tab]||admOrders)()}
 function refreshBody(){const b=$('#admBody');if(b)b.innerHTML=adminBody()}
 function admOrders(){
   const l=S.orders.filter(o=>adm.flt==='all'||o.status===adm.flt);
@@ -691,6 +779,12 @@ function admOrders(){
 function admProducts(){
   return`<div class="card"><div class="row sp"><h3 style="margin:0">المنتجات (${S.products.length})</h3><button class="btn btn-p btn-s" data-act="pnew">إضافة منتج</button></div>
   ${!S.products.length?`<p class="muted" style="margin-top:10px">لا توجد منتجات. أضف مخزونك وأسعاره ليظهر للزوار على كل الأجهزة.</p>`:S.products.map(p=>`<div class="pli">${p.images?.[0]?`<img src="${esc(p.images[0])}" alt="">`:`<div class="ph" style="width:56px;height:56px;border-radius:10px">${STAR(26,1.2,'#b6c0d4')}</div>`}<div><b>${esc(pick(p.name))}</b><span class="muted" style="font-size:14px">${money(p.price)} · ${p.stock?'متوفر':'نفدت الكمية'}</span></div><button class="btn btn-o btn-s" data-act="pedit" data-id="${p.id}">تعديل</button><button class="btn btn-d btn-s" data-act="pdel" data-id="${p.id}">حذف</button></div>`).join('')}</div>`;
+}
+function admReviews(){
+  const reviews=Array.isArray(S.reviews)?S.reviews:[];
+  return`<div class="card"><div class="row sp"><div><h3 style="margin:0">تقييمات الزبائن (${reviews.length})</h3><p class="muted">المتوسطات في المتجر تحتسب التقييمات المعتمدة فقط.</p></div><button class="btn btn-p btn-s" data-act="reviewnew">إضافة تقييم يدوي</button></div>
+    ${reviews.length?reviews.map(r=>{const p=S.products.find(x=>x.id===r.productId),statusLabel={pending:'بانتظار الموافقة',approved:'معتمد',hidden:'مخفي'}[r.status]||'بانتظار الموافقة';return`<article class="review-admin-card"><div class="review-item-head"><div><b>${esc(r.name||'بدون اسم')}</b> · <span>${esc(p?pick(p.name):'منتج محذوف')}</span><div class="review-meta">${r.city?esc(r.city)+' · ':''}${r.createdAt?new Date(r.createdAt).toLocaleDateString('ar-DZ'):''} ${r.verifiedPurchase?'<span class="verified-tag">مشتري مؤكد</span>':''}</div></div><div>${'<span class="stars">★</span>'.repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))} <span class="review-status">${statusLabel}</span></div></div><p>${esc(r.comment||'')}</p><div class="review-actions">${r.status!=='approved'?`<button class="btn btn-g btn-s" data-act="reviewstatus" data-id="${esc(r.id)}" data-status="approved">اعتماد</button>`:''}${r.status!=='hidden'?`<button class="btn btn-o btn-s" data-act="reviewstatus" data-id="${esc(r.id)}" data-status="hidden">إخفاء</button>`:`<button class="btn btn-o btn-s" data-act="reviewstatus" data-id="${esc(r.id)}" data-status="pending">إظهار للمراجعة</button>`}<button class="btn btn-o btn-s" data-act="reviewedit" data-id="${esc(r.id)}">تعديل</button><button class="btn btn-d btn-s" data-act="reviewdel" data-id="${esc(r.id)}">حذف</button></div></article>`}).join(''):'<p class="muted mt">لا توجد تقييمات بعد. لن تظهر أي آراء حتى يرسلها زبون أو تضيفها أنت.</p>'}
+  </div><div class="card"><h3>نسخ احتياطي للتقييمات</h3><p class="muted">يمكنك تصدير التقييمات أو استيراد ملف JSON لإدارتها ونقلها.</p><div class="row"><button class="btn btn-o btn-s" data-act="exportReviews">تصدير التقييمات JSON</button><label class="btn btn-o btn-s" style="cursor:pointer">استيراد التقييمات<input type="file" accept="application/json" id="reviewImp" hidden></label></div></div>`;
 }
 function admCats(){
   return`<div class="card"><h3>التصنيفات</h3>${!S.categories.length?'<p class="muted">لا توجد تصنيفات بعد.</p>':S.categories.map((c,i)=>`<div class="g3" style="margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)">${['ar','fr','en'].map(l=>`<input data-cat="${c.id}:${l}" value="${esc(c.name[l]||'')}" placeholder="${{ar:'العربية',fr:'Français',en:'English'}[l]}" dir="${l==='ar'?'rtl':'ltr'}">`).join('')}<div class="row"><button class="btn btn-o btn-s" data-act="catup" data-id="${c.id}" ${i===0?'disabled':''}>أعلى</button><button class="btn btn-o btn-s" data-act="catdn" data-id="${c.id}" ${i===S.categories.length-1?'disabled':''}>أسفل</button><button class="btn btn-d btn-s" data-act="catdel" data-id="${c.id}">حذف</button></div></div>`).join('')}
@@ -707,7 +801,8 @@ function admShip(){
 }
 function admSet(){
   const s=S.settings;
-  return`<div class="card"><h3>إعلان أعلى المتجر</h3><p class="muted" style="margin-bottom:8px">اتركه فارغًا لإخفائه.</p><div class="g3">${['ar','fr','en'].map(l=>`<input data-set="announce.${l}" value="${esc(s.announce[l]||'')}" placeholder="${{ar:'العربية',fr:'Français',en:'English'}[l]}" dir="${l==='ar'?'rtl':'ltr'}">`).join('')}</div></div>
+  return`<div class="card"><h3>إعلان بين الشريط العلوي والواجهة الرئيسية</h3><p class="muted" style="margin-bottom:8px">يظهر الإعلان في المساحة المحددة أسفل الهيدر مباشرة، وليس أعلى الشريط. اكتب النص واختر إظهاره أو إخفاءه.</p><label class="row"><input type="checkbox" class="sw" data-set="showAnnouncement" ${s.showAnnouncement?'checked':''}> إظهار الإعلان للزوار</label><div class="g3 mt">${['ar','fr','en'].map(l=>`<input data-set="announce.${l}" value="${esc(s.announce[l]||'')}" placeholder="${{ar:'نص الإعلان بالعربية',fr:'Annonce en français',en:'Announcement in English'}[l]}" dir="${l==='ar'?'rtl':'ltr'}">`).join('')}</div></div>
+  <div class="card"><h3>إعدادات التقييمات</h3><label class="row"><input type="checkbox" class="sw" data-set="reviewAutoPublish" ${s.reviewAutoPublish?'checked':''}> نشر تقييمات الزبائن مباشرة دون انتظار الموافقة</label><p class="muted mt">عند إيقاف هذا الخيار، تبقى التقييمات الجديدة معلّقة ولا تظهر للزوار حتى اعتمادها.</p></div>
   <div class="card"><h3>شارات الثقة</h3>${s.badges.map((b,i)=>`<div class="g3" style="margin:8px 0">${['ar','fr','en'].map(l=>`<input data-badge="${i}:${l}" value="${esc(b[l]||'')}" dir="${l==='ar'?'rtl':'ltr'}">`).join('')}<div><button class="btn btn-d btn-s" data-act="badgedel" data-i="${i}">حذف</button></div></div>`).join('')}<button class="btn btn-o btn-s mt" data-act="badgeadd">إضافة شارة</button></div>
   <div class="card"><h3>التواصل</h3><div class="field"><label>رقم واتساب (بصيغة دولية، مثال 213550000000)</label><input data-set="whatsapp" value="${esc(s.whatsapp)}" dir="ltr" inputmode="numeric"></div></div>
   <div class="card"><h3>إشعارات تيليغرام</h3><p class="muted" style="margin-bottom:8px">تُرسل الطلبات من الخادم. أضف TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID كأسرار في Supabase؛ لا تضعهما في الموقع.</p><button class="btn btn-o btn-s" data-act="tgtest">إرسال رسالة اختبار</button></div>
@@ -754,6 +849,27 @@ function oModal(o){
   <button class="btn btn-o btn-s" data-act="recalc" type="button">إعادة حساب الإجمالي (الوحدة × الكمية + التوصيل)</button>
   <div class="field mt"><label>ملاحظة الزبون</label><div class="clr"><textarea data-b="note" rows="2">${esc(o.note||'')}</textarea><button type="button" data-act="clr" data-f="note">مسح</button></div></div>
   </div><div class="mdl-f"><button class="btn btn-o" data-act="mclose">إلغاء</button><button class="btn btn-p" data-act="osave">حفظ التعديلات</button></div></div>`;
+}
+function reviewModal(r){
+  return`<div class="mdl-b" data-scope="re" data-stop><div class="mdl-h"><h3>${r._new?'إضافة تقييم':'تعديل تقييم'}</h3><button class="x" data-act="mclose" aria-label="إغلاق">✕</button></div><div class="mdl-c">
+    <div class="g2"><div class="field"><label>الاسم</label><input data-b="name" maxlength="80" value="${esc(r.name||'')}"></div><div class="field"><label>المنتج</label><select data-b="productId"><option value="">اختر المنتج</option>${S.products.map(p=>`<option value="${esc(p.id)}" ${p.id===r.productId?'selected':''}>${esc(pick(p.name))}</option>`).join('')}</select></div></div>
+    <div class="g2"><div class="field"><label>التقييم</label><select data-b="rating">${[5,4,3,2,1].map(n=>`<option value="${n}" ${Number(r.rating)===n?'selected':''}>${n} من 5</option>`).join('')}</select></div><div class="field"><label>الحالة</label><select data-b="status">${[['pending','بانتظار الموافقة'],['approved','معتمد'],['hidden','مخفي']].map(([value,label])=>`<option value="${value}" ${r.status===value?'selected':''}>${label}</option>`).join('')}</select></div></div>
+    <div class="field"><label>المدينة أو الولاية (اختياري)</label><input data-b="city" maxlength="80" value="${esc(r.city||'')}"></div><div class="field"><label>التعليق</label><textarea data-b="comment" maxlength="1000" rows="4">${esc(r.comment||'')}</textarea></div>
+    <p class="review-meta">لا يتم وضع شارة «مشتري مؤكد» إلا إذا كانت حالة الشراء مثبتة فعليًا.</p>
+  </div><div class="mdl-f"><button class="btn btn-o" data-act="mclose">إلغاء</button><button class="btn btn-p" data-act="reviewsave">حفظ التقييم</button></div></div>`;
+}
+function saveReview(){
+  const review=adm.re;
+  if(!review.name?.trim()||!review.productId||!review.comment?.trim()||!Number.isInteger(Number(review.rating))||Number(review.rating)<1||Number(review.rating)>5){
+    toast('أكمل الاسم والمنتج والتقييم والتعليق بشكل صحيح','err');return;
+  }
+  review.name=review.name.trim();review.comment=review.comment.trim();review.city=(review.city||'').trim();
+  review.rating=Number(review.rating);review.status=['pending','approved','hidden'].includes(review.status)?review.status:'pending';
+  review.createdAt=review.createdAt||new Date().toISOString();
+  review.verifiedPurchase=review.verifiedPurchase===true;
+  const index=S.reviews.findIndex(r=>r.id===review.id);
+  if(index>=0)S.reviews[index]=review;else S.reviews.unshift(review);
+  save();closeModal();refreshBody();toast('تم حفظ التقييم');
 }
 function emptyProduct(){return{id:'p'+Date.now().toString(36),_new:true,slug:'',name:{ar:'',fr:'',en:''},desc:{ar:'',fr:'',en:''},specs:{ar:'',fr:'',en:''},featsText:{ar:'',fr:'',en:''},price:'',old:'',stock:true,cat:'',images:[],infographicUrlsText:'',videoUrl:'',videoFile:'',created:Date.now()}}
 function saveProduct(){
@@ -802,9 +918,8 @@ document.addEventListener('click',async e=>{
   case'qm':case'qp':{form.qty=Math.min(99,Math.max(1,form.qty+(a==='qp'?1:-1)));$('#f-qty').value=form.qty;refreshOrderBits();break}
   case'submit':await submit();break;
   /* admin */
-  case'login':{const pw=$('#gpw').value;try{const ok=await pullCloud(true,pw);if(ok){adminPassword=pw;authed=true;try{sessionStorage.setItem('souki_adm','1')}catch(e){}render();break}}catch(_){}
-    if(await offlinePasswordMatches(pw)){adminPassword=pw;authed=true;try{sessionStorage.setItem('souki_adm','1')}catch(e){}render()}else{$('#gerr').textContent='كلمة المرور غير صحيحة، أو تعذّر الاتصال بخادم Supabase.'}break}
-  case'logout':authed=false;adminPassword='';try{sessionStorage.removeItem('souki_adm')}catch(e){}render();break;
+  case'login':{const pw=$('#gpw').value;try{const ok=await pullCloud(true,pw);if(!ok)throw new Error('كلمة المرور غير صحيحة أو تعذّر الاتصال بالخادم.');adminPassword=pw;authed=true;render()}catch(error){$('#gerr').textContent=error.message||'تعذّر الاتصال بخادم Supabase.'}break}
+  case'logout':authed=false;adminPassword='';render();break;
   case'tab':adm.tab=v;render();break;
   case'ocopy':{const o=S.orders.find(x=>x.id===id);copyText(orderText(o)).then?.(()=>{});toast('تم نسخ بيانات الطلب');break}
   case'oedit':{const o=S.orders.find(x=>x.id===id);adm.oe={...o,wilS:String(o.wil||'')};openModal(oModal(adm.oe));break}
@@ -815,6 +930,11 @@ document.addEventListener('click',async e=>{
   case'pnew':adm.pe=emptyProduct();openModal(pModal(adm.pe));break;
   case'pedit':{const p=S.products.find(x=>x.id===id);adm.pe=JSON.parse(JSON.stringify({...p,specs:p.specs||{ar:'',fr:'',en:''},images:Array.isArray(p.images)?p.images:[],infographicUrlsText:(Array.isArray(p.infographicImages)?p.infographicImages:[]).join('\n'),featsText:{ar:(p.feats?.ar||[]).join('\n'),fr:(p.feats?.fr||[]).join('\n'),en:(p.feats?.en||[]).join('\n')}}));openModal(pModal(adm.pe));break}
   case'pdel':askConfirm('حذف هذا المنتج نهائيًا؟',()=>{S.products=S.products.filter(x=>x.id!==id);save();refreshBody();toast('تم حذف المنتج')});break;
+  case'reviewnew':adm.re={id:'review-'+Date.now().toString(36),_new:true,name:'',city:'',productId:S.products[0]?.id||'',rating:5,comment:'',status:'pending',verifiedPurchase:false,createdAt:new Date().toISOString()};openModal(reviewModal(adm.re));break;
+  case'reviewedit':{const review=S.reviews.find(x=>x.id===id);if(!review)break;adm.re=JSON.parse(JSON.stringify(review));openModal(reviewModal(adm.re));break}
+  case'reviewsave':saveReview();break;
+  case'reviewstatus':{const review=S.reviews.find(x=>x.id===id);if(!review)break;review.status=el.dataset.status;save();refreshBody();toast(review.status==='approved'?'تم اعتماد التقييم':review.status==='hidden'?'تم إخفاء التقييم':'أُعيد التقييم إلى قائمة المراجعة');break}
+  case'reviewdel':askConfirm('حذف هذا التقييم نهائيًا؟',()=>{S.reviews=S.reviews.filter(x=>x.id!==id);save();refreshBody();toast('تم حذف التقييم')});break;
   case'psave':saveProduct();break;
   case'pimgd':adm.pe.images.splice(i,1);$('#pimgs').innerHTML=pImgsHTML(adm.pe);break;
   case'pimgl':case'pimgr':{const j=a==='pimgl'?i-1:i+1,im=adm.pe.images;if(j>=0&&j<im.length){[im[i],im[j]]=[im[j],im[i]];$('#pimgs').innerHTML=pImgsHTML(adm.pe)}break}
@@ -835,6 +955,7 @@ document.addEventListener('click',async e=>{
   case'cloudpull':{try{const ok=await pullCloud(true,adminPassword);if(ok)render();toast(ok?'تمت مزامنة بيانات المتجر':'تعذّرت المزامنة',ok?'':'err')}catch(_){toast('تعذّر الاتصال بخادم Supabase','err')}break}
   case'export':{const data=JSON.stringify(S);try{const D=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;if(D){await D.save({filename:'souki-store-backup.json',data});break}}catch(_){}const b=new Blob([data],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='souki-store-backup.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
   case'exportCatalog':{const data=JSON.stringify({categories:S.categories,products:S.products},null,2);const b=new Blob([data],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='products.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
+  case'exportReviews':{const data=JSON.stringify({reviews:S.reviews},null,2);const b=new Blob([data],{type:'application/json'});const u=URL.createObjectURL(b);const l=document.createElement('a');l.href=u;l.download='souki-store-reviews.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
   }
 });
 document.addEventListener('keydown',e=>{
@@ -842,6 +963,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'){const en=e.target.closest&&e.target.closest('[data-enter]');if(en){e.preventDefault();$(en.dataset.enter).click()}const g=e.target.closest&&e.target.closest('[data-act="glb"]');if(g)g.click()}
 });
 document.addEventListener('submit',e=>{
+  if(e.target.id==='reviewForm'){e.preventDefault();submitReview(e.target);return}
   if(e.target.id!=='chatform')return;
   e.preventDefault();
   const input=$('#chatinput'),text=(input?.value||'').trim();
@@ -873,8 +995,9 @@ document.addEventListener('change',async e=>{
   if(el.dataset.f==='com'){form.com=el.value;$('#comBox').innerHTML=comField();$('#e-com').textContent='';$('#fd-com').classList.remove('bad');if(form.com==='__o')$('#f-com2')?.focus();return}
   if(el.dataset.rate){const[c,k]=el.dataset.rate.split(':');const r=S.rates[c];r[k]=el.type==='checkbox'?el.checked:(k==='days'?el.value.trim():Math.max(0,Number(el.value)||0));save();return}
   if(el.dataset.cat){const[c,l]=el.dataset.cat.split(':');const x=S.categories.find(q=>q.id===c);if(x){x.name[l]=el.value.trim();save()}return}
-  if(el.dataset.set){setPath(S.settings,el.dataset.set,el.value.trim());save();return}
+  if(el.dataset.set){setPath(S.settings,el.dataset.set,el.type==='checkbox'?el.checked:el.value.trim());save();if(el.type==='checkbox'&&view().v==='admin')render();return}
   if(el.dataset.badge){const[i,l]=el.dataset.badge.split(':');S.settings.badges[i][l]=el.value.trim();save();return}
+  if(el.dataset.b){const sc=el.closest('[data-scope]'),obj=sc&&adm[sc.dataset.scope];if(!obj)return;setPath(obj,el.dataset.b,el.type==='number'?Number(el.value):el.value);return}
   const a=el.dataset.act;
   if(a==='oflt'){adm.flt=el.value;refreshBody();return}
   if(a==='wsel'){adm.wsel=el.value;refreshBody();return}
@@ -883,6 +1006,7 @@ document.addEventListener('change',async e=>{
   if(el.id==='plongin'){const files=[...el.files];toast('جارٍ رفع الصور الوصفية');for(const f of files){try{const u=await uploadMedia(f,'long');if(u)adm.pe.infographicUrlsText=[adm.pe.infographicUrlsText,u].filter(Boolean).join('\n')}catch(_){toast('تعذّرت قراءة الصورة','err')}}const field=$('[data-b="infographicUrlsText"]');if(field)field.value=adm.pe.infographicUrlsText;$('#plongimgs').innerHTML=pLongImgsHTML(adm.pe);el.value='';return}
   if(el.id==='pvidin'){const f=el.files[0];if(!f)return;toast('جارٍ رفع الفيديو');const u=await uploadMedia(f,'vid');if(u){adm.pe.videoFile=u;openModal(pModal(adm.pe));toast('تم رفع الفيديو')}el.value='';return}
   if(el.id==='imp'){const f=el.files[0];if(!f)return;try{const o=JSON.parse(await f.text());S={...defaults(),...o,settings:{...defaults().settings,...(o.settings||{})}};save();render();toast('تم استيراد البيانات')}catch(_){toast('ملف غير صالح','err')}}
+  if(el.id==='reviewImp'){const f=el.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text()),rows=Array.isArray(parsed)?parsed:parsed.reviews;if(!Array.isArray(rows)||rows.some(r=>!r||typeof r!=='object'||!S.products.some(p=>p.id===r.productId)||typeof r.name!=='string'||typeof r.comment!=='string'||!Number.isInteger(Number(r.rating))||Number(r.rating)<1||Number(r.rating)>5||!['pending','approved','hidden'].includes(r.status||'pending')))throw new Error('invalid');adm.importReviews=rows.map(r=>({...r,id:String(r.id||'review-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)),rating:Number(r.rating),status:r.status||'pending',verifiedPurchase:r.verifiedPurchase===true}));askConfirm('سيتم استبدال التقييمات الحالية بالملف المستورد. هل تريد المتابعة؟',()=>{S.reviews=adm.importReviews;adm.importReviews=null;save();refreshBody();toast('تم استيراد التقييمات')})}catch(_){adm.importReviews=null;toast('ملف تقييمات غير صالح','err')}el.value=''}
 });
 function drawLB(){
   const p=curP(),m=media(p),it=m[ui.li];if(!it)return;
