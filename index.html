@@ -47,7 +47,7 @@
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-logo {
     width: 52px; height: 48px; flex-shrink: 0;
-    background: url("./img/logo.png") no-repeat center / contain;
+    background: url("./logo.png") no-repeat center / contain;
     filter: drop-shadow(0 4px 6px rgba(29,61,122,.18));
     animation: bob 3.2s ease-in-out infinite;
   }
@@ -337,7 +337,7 @@
       <p data-t="heroText"></p>
       <button class="cta" id="browseBtn"><span data-t="browse"></span><i data-lucide="arrow-left" class="arrow"></i></button>
     </div>
-    <div class="hero-img"><img src="./img/hero.png" alt="هاتف يعرض تطبيق المتجر مع هدية وحقيبة تسوق" /></div>
+    <div class="hero-img"><img src="./hero.png" alt="هاتف يعرض تطبيق المتجر مع هدية وحقيبة تسوق" /></div>
   </section>
 
   <section class="features reveal" style="animation-delay:.25s" aria-label="مميزات">
@@ -390,7 +390,7 @@
       search: "ابحث عن منتج...",
       searchLabel: "ابحث عن منتج",
       selected: "تم اختيار المنتج",
-      empty: "لا توجد منتجات في المتجر حالياً",
+      empty: "لا توجد منتجات مطابقة",
       currency: "دج",
       cats: { all: "الكل", electronics: "إلكترونيات", appliances: "أجهزة كهرومنزلية", energy: "طاقة وترتيب", home: "المنزل" },
     },
@@ -407,7 +407,7 @@
       search: "Rechercher un produit...",
       searchLabel: "Rechercher",
       selected: "Produit sélectionné",
-      empty: "Aucun produit disponible",
+      empty: "Aucun produit trouvé",
       currency: "DA",
       cats: { all: "Tout", electronics: "Électronique", appliances: "Électroménager", energy: "Énergie", home: "Maison" },
     },
@@ -424,7 +424,7 @@
       search: "Search for a product...",
       searchLabel: "Search",
       selected: "Product selected",
-      empty: "No products available",
+      empty: "No matching products",
       currency: "DA",
       cats: { all: "All", electronics: "Electronics", appliances: "Appliances", energy: "Energy", home: "Home" },
     },
@@ -438,7 +438,7 @@
     { id: "home", icon: "sofa" },
   ];
 
-  // يبدأ فارغاً ويجلب منتجاتك الموجودة فعلاً في الموقع دون أي صور أو منتجات افتراضية
+  // يبدأ فارغاً ويجلب منتجاتك الحالية من ./products.json أو localStorage دون أي صور أو منتجات افتراضية
   let products = [];
 
   const state = { lang: "ar", cat: "all", query: "" };
@@ -452,10 +452,17 @@
     return val[state.lang] || val.ar || val.fr || val.en || "";
   }
 
+  function normalizeRootImg(src) {
+    if (!src || typeof src !== "string") return "";
+    if (/^(https?:\/\/|data:|blob:)/i.test(src)) return src;
+    return "./" + src.replace(/^(\.\/|\/|img\/)+/i, "");
+  }
+
   function pickImg(p) {
-    if (typeof p.img === "string" && p.img) return p.img;
-    if (Array.isArray(p.images) && p.images[0]) return p.images[0];
-    return "";
+    const raw = (typeof p.img === "string" && p.img)
+      ? p.img
+      : (Array.isArray(p.images) && p.images[0] ? p.images[0] : "");
+    return normalizeRootImg(raw);
   }
 
   async function loadExistingProducts() {
