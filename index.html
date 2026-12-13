@@ -46,9 +46,9 @@
   header { display: flex; align-items: center; justify-content: space-between; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-logo {
-    width: 52px; height: 48px; flex-shrink: 0;
-    background: url("./logo.png") no-repeat center / contain;
-    filter: drop-shadow(0 4px 6px rgba(29,61,122,.18));
+    width: 52px; height: 48px; flex-shrink: 0; border-radius: 14px;
+    background: #fff url("./logo.png") no-repeat center / contain;
+    box-shadow: 0 4px 10px rgba(29,61,122,.16);
     animation: bob 3.2s ease-in-out infinite;
   }
   @keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(-3deg); } }
@@ -74,7 +74,7 @@
   /* Welcome pill */
   .welcome {
     align-self: center;
-    background: rgba(255,255,255,.7);
+    background: rgba(255,255,255,.75);
     border: 1px solid #f2dcb4;
     border-radius: 999px;
     padding: 3px 14px;
@@ -120,7 +120,7 @@
     padding: 24px 20px;
     background: linear-gradient(135deg, var(--teal) 0%, var(--navy) 100%);
     color: #fff;
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 10px;
     box-shadow: 0 12px 30px rgba(29, 61, 122, .3);
     border: 2px solid rgba(255,255,255,.6);
   }
@@ -133,20 +133,20 @@
     pointer-events: none;
   }
   .hero-content { position: relative; flex: 1.3; display: flex; flex-direction: column; gap: 10px; }
-  .hero h1 { font-size: 24px; font-weight: 800; line-height: 1.35; text-wrap: balance; }
-  .hero p { font-size: 14px; line-height: 1.6; opacity: .92; text-wrap: pretty; }
+  .hero h1 { font-size: 22px; font-weight: 800; line-height: 1.35; text-wrap: balance; }
+  .hero p { font-size: 13px; line-height: 1.6; opacity: .94; text-wrap: pretty; }
   .cta {
     align-self: flex-start;
     margin-top: 6px;
     display: inline-flex; align-items: center; gap: 8px;
     background: linear-gradient(180deg, #ffd166, var(--gold));
-    color: var(--ink); font: 700 15px "Cairo";
-    border: 0; border-radius: 14px; padding: 10px 18px; cursor: pointer;
+    color: var(--ink); font: 700 14px "Cairo";
+    border: 0; border-radius: 14px; padding: 10px 16px; cursor: pointer;
     box-shadow: 0 6px 14px rgba(246, 182, 49, .45);
     transition: transform .15s;
+    position: relative; overflow: hidden;
   }
   .cta:hover { transform: translateY(-2px); }
-  .cta { position: relative; overflow: hidden; }
   .cta::after {
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%);
@@ -162,13 +162,11 @@
     animation: drift 6s ease-in-out infinite alternate; pointer-events: none;
   }
   @keyframes drift { to { transform: translate(60px, 80px); } }
-  .hero-img { position: relative; flex: 1; animation: float 4s ease-in-out infinite; }
+  .hero-img { position: relative; flex: 1; max-width: 120px; animation: float 4s ease-in-out infinite; }
   @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
   .hero-img img {
-    width: 115%; max-width: none; margin-inline-start: -8%; display: block;
-    mix-blend-mode: lighten;
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 42%, transparent 70%);
-            mask-image: radial-gradient(circle at 50% 50%, #000 42%, transparent 70%);
+    width: 100%; border-radius: 16px; display: block; object-fit: cover;
+    box-shadow: 0 8px 18px rgba(0,0,0,.22);
   }
   .hero-spark { position: absolute; color: #ffd166; width: 16px; height: 16px; animation: twinkle 2s ease-in-out infinite; z-index: 2; }
 
@@ -187,7 +185,7 @@
   }
   .feature:hover { transform: translateY(-4px); }
   .feature-icon {
-    width: 56px; height: 56px; border-radius: 50%;
+    width: 54px; height: 54px; border-radius: 50%;
     display: grid; place-items: center;
     box-shadow: 0 8px 18px rgba(19,35,63,.10), inset 0 0 0 4px rgba(255,255,255,.8);
     animation: hop 3s ease-in-out infinite;
@@ -197,23 +195,15 @@
   @keyframes hop { 0%,70%,100% { transform: translateY(0); } 80% { transform: translateY(-6px); } 90% { transform: translateY(0) scale(1.05, .95); } }
   .feature-icon.ship svg { animation: drive 1.2s ease-in-out infinite; }
   @keyframes drive { 50% { transform: translateX(-2px); } }
-  .product { transition: transform .2s, box-shadow .2s; }
-  .product:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(19,35,63,.12); }
-  .product-media img { transition: transform .4s; }
-  .product:hover .product-media img { transform: scale(1.06); }
-  .badge { animation: pulseBadge 2.4s ease-in-out infinite; }
-  @keyframes pulseBadge { 50% { transform: scale(1.08); } }
-  .fab.chat { animation: ring 2.4s infinite; }
-  @keyframes ring { 0% { box-shadow: 0 8px 20px rgba(29,61,122,.4), 0 0 0 0 rgba(42,99,201,.45); } 70%,100% { box-shadow: 0 8px 20px rgba(29,61,122,.4), 0 0 0 14px rgba(42,99,201,0); } }
   .feature-icon.pay { background: #e3f5ea; color: #1f8a4c; }
   .feature-icon.ship { background: #fff1d6; color: #d88a00; }
   .feature-icon.eye { background: #e1effa; color: var(--navy); }
-  .feature h3 { font-size: 14px; font-weight: 700; line-height: 1.45; }
+  .feature h3 { font-size: 13px; font-weight: 700; line-height: 1.45; }
 
   /* Section title */
   .section-title { display: flex; align-items: center; gap: 6px; }
   .section-title h2 {
-    font-size: 26px; font-weight: 800; color: var(--navy);
+    font-size: 24px; font-weight: 800; color: var(--navy);
     background: linear-gradient(transparent 62%, rgba(21,122,140,.25) 62%);
     padding-inline: 2px;
   }
@@ -240,7 +230,7 @@
     flex-shrink: 0;
     display: inline-flex; align-items: center; gap: 6px;
     border: 1px solid #e2e8f0; background: #fff; color: var(--ink);
-    font: 600 14px "Cairo"; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    font: 600 13px "Cairo"; padding: 8px 15px; border-radius: 999px; cursor: pointer;
     transition: all .15s;
   }
   .chip svg { width: 16px; height: 16px; color: var(--teal); }
@@ -255,15 +245,20 @@
     box-shadow: 0 4px 14px rgba(19, 35, 63, .07);
     display: flex; flex-direction: column; gap: 6px;
     animation: rise .4s ease both;
+    transition: transform .2s, box-shadow .2s;
   }
+  .product:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(19,35,63,.12); }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-  .product-media { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1 / 1.1; background: #f1f4f8; }
-  .product-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product-media { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1 / 1.1; background: #eef4f8; }
+  .product-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+  .product:hover .product-media img { transform: scale(1.06); }
   .badge {
     position: absolute; top: 8px; right: 8px;
     background: var(--gold); color: var(--ink);
     font: 700 11px "Cairo"; padding: 2px 8px; border-radius: 999px; direction: ltr;
+    animation: pulseBadge 2.4s ease-in-out infinite;
   }
+  @keyframes pulseBadge { 50% { transform: scale(1.08); } }
   .add {
     position: absolute; bottom: 8px; left: 8px;
     width: 32px; height: 32px; border-radius: 50%;
@@ -280,9 +275,9 @@
   .price s { color: var(--muted); font-size: 11px; }
   .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 24px; }
 
-  /* Chat FAB */
+  /* Chat FAB + Modal */
   .fab {
-    position: fixed; bottom: 22px;
+    position: fixed; bottom: 22px; z-index: 20;
     width: 58px; height: 58px; border-radius: 50%;
     border: 0; cursor: pointer;
     display: grid; place-items: center;
@@ -290,17 +285,44 @@
     color: #fff;
     box-shadow: 0 8px 20px rgba(29, 61, 122, .4);
   }
-  .fab.chat { left: max(18px, calc(50% - 197px)); }
+  .fab.chat { left: max(18px, calc(50% - 197px)); animation: ring 2.4s infinite; }
+  @keyframes ring { 0% { box-shadow: 0 8px 20px rgba(29,61,122,.4), 0 0 0 0 rgba(42,99,201,.45); } 70%,100% { box-shadow: 0 8px 20px rgba(29,61,122,.4), 0 0 0 14px rgba(42,99,201,0); } }
   .dot {
     position: absolute; top: 2px; right: 2px;
     min-width: 16px; height: 16px; border-radius: 999px;
     background: #e5484d; border: 2px solid #fff;
     font: 700 10px/12px "Cairo"; color: #fff; padding: 0 3px;
   }
+  .assistant-backdrop {
+    position: fixed; inset: 0; background: rgba(19,35,63,.45);
+    display: none; align-items: flex-end; justify-content: center; z-index: 30; padding: 14px;
+  }
+  .assistant-backdrop.open { display: flex; }
+  .assistant-box {
+    width: 100%; max-width: 410px; background: #fff; border-radius: 22px;
+    padding: 18px; box-shadow: 0 18px 40px rgba(19,35,63,.28);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .assistant-head { display: flex; align-items: center; justify-content: space-between; }
+  .assistant-head strong { font-size: 16px; color: var(--navy); }
+  .assistant-close {
+    border: 0; background: #eef3f8; color: var(--ink); width: 32px; height: 32px;
+    border-radius: 50%; cursor: pointer; font-weight: 700;
+  }
+  .assistant-reply {
+    background: #f6f9fc; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 12px; font-size: 13px; line-height: 1.65; color: var(--ink);
+  }
+  .assistant-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .assistant-quick button {
+    border: 1px solid #dbe4f0; background: #fff; color: var(--navy);
+    border-radius: 999px; padding: 6px 12px; font: 600 12px "Cairo"; cursor: pointer;
+  }
+  .assistant-quick button:hover { background: var(--navy); color: #fff; }
   .toast {
     position: fixed; bottom: 96px; left: 50%; transform: translate(-50%, 20px);
     background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 14px;
-    font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 40;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
@@ -371,7 +393,23 @@
     <div class="products" id="products"></div>
   </section>
 
-  <button class="fab chat" aria-label="الدردشة"><i data-lucide="message-circle-more"></i><span class="dot"></span></button>
+  <button class="fab chat" id="chatFab" aria-label="المساعد"><i data-lucide="message-circle-more"></i><span class="dot"></span></button>
+
+  <div class="assistant-backdrop" id="assistantModal" role="dialog" aria-modal="true" aria-labelledby="assistantTitle">
+    <div class="assistant-box">
+      <div class="assistant-head">
+        <strong id="assistantTitle" data-t="assistantTitle">مساعد سوقي ستور</strong>
+        <button class="assistant-close" id="closeAssistant" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="assistant-reply" id="assistantReply" data-t="assistantWelcome"></div>
+      <div class="assistant-quick">
+        <button type="button" data-ask="delivery" data-t="qDelivery">التوصيل والدفع</button>
+        <button type="button" data-ask="inspect" data-t="qInspect">معاينة المنتج</button>
+        <button type="button" data-ask="allCats" data-t="qAll">عرض كل المنتجات</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 
@@ -392,6 +430,14 @@
       selected: "تم اختيار المنتج",
       empty: "لا توجد منتجات مطابقة",
       currency: "دج",
+      assistantTitle: "مساعد سوقي ستور",
+      assistantWelcome: "أهلاً بك! اختر سؤالاً سريعاً حول الطلب أو الدفع عند الاستلام أو التوصيل لـ 58 ولاية.",
+      qDelivery: "التوصيل والدفع",
+      qInspect: "معاينة المنتج",
+      qAll: "عرض كل المنتجات",
+      aDelivery: "التوصيل متوفر إلى 58 ولاية والدفع يكون نقداً عند الاستلام بعد تأكيد الطلب.",
+      aInspect: "يمكنك معاينة المنتج والتأكد من حالته عند وصول المندوب قبل إتمام الدفع.",
+      aAll: "تم إظهار جميع المنتجات المتاحة في المتجر.",
       cats: { all: "الكل", electronics: "إلكترونيات", appliances: "أجهزة كهرومنزلية", energy: "طاقة وترتيب", home: "المنزل" },
     },
     fr: {
@@ -409,6 +455,14 @@
       selected: "Produit sélectionné",
       empty: "Aucun produit trouvé",
       currency: "DA",
+      assistantTitle: "Assistant Souki Store",
+      assistantWelcome: "Bienvenue ! Choisissez une question rapide sur la livraison dans 58 wilayas ou le paiement à la livraison.",
+      qDelivery: "Livraison & Paiement",
+      qInspect: "Inspection",
+      qAll: "Tous les produits",
+      aDelivery: "Livraison disponible dans les 58 wilayas avec paiement à la livraison.",
+      aInspect: "Vous pouvez vérifier le produit à la réception avant de payer.",
+      aAll: "Tous les produits disponibles sont affichés.",
       cats: { all: "Tout", electronics: "Électronique", appliances: "Électroménager", energy: "Énergie", home: "Maison" },
     },
     en: {
@@ -426,6 +480,14 @@
       selected: "Product selected",
       empty: "No matching products",
       currency: "DA",
+      assistantTitle: "Souki Store Assistant",
+      assistantWelcome: "Welcome! Tap a quick topic about 58-wilaya delivery or cash on delivery.",
+      qDelivery: "Delivery & COD",
+      qInspect: "Inspection",
+      qAll: "Show all products",
+      aDelivery: "We deliver across 58 wilayas with 100% cash on delivery.",
+      aInspect: "You can inspect your item upon arrival before paying.",
+      aAll: "Showing all available store products.",
       cats: { all: "All", electronics: "Electronics", appliances: "Appliances", energy: "Energy", home: "Home" },
     },
   };
@@ -438,8 +500,17 @@
     { id: "home", icon: "sofa" },
   ];
 
-  // يبدأ فارغاً ويجلب منتجاتك الحالية من ./products.json أو localStorage دون أي صور أو منتجات افتراضية
-  let products = [];
+  // منتجات افتراضية جاهزة في الجذر، ويتم دمج منتجات products.json أو localStorage إن وُجدت
+  const defaultProducts = [
+    { id: "p1", cat: "appliances", name: { ar: "مدفأة كهربائية متنقلة", fr: "Chauffage portable", en: "Portable Heater" }, price: 4800, old: 5900, img: "./heater.png" },
+    { id: "p2", cat: "appliances", name: { ar: "غلاية ماء كهربائية سريعة", fr: "Bouilloire rapide", en: "Fast Electric Kettle" }, price: 3200, old: 3900, img: "./kettle.png" },
+    { id: "p3", cat: "electronics", name: { ar: "حامل هاتف ذكي متعدد الزوايا", fr: "Support téléphone", en: "Multi-Angle Phone Stand" }, price: 1650, old: 2100, img: "./phone.png" },
+    { id: "p4", cat: "energy", name: { ar: "موزع طاقة ومنافذ ذكي", fr: "Multiprise intelligente", en: "Smart Power Strip" }, price: 2900, old: 3500, img: "./hero.png" },
+    { id: "p5", cat: "home", name: { ar: "منظم مساحة منزلي عملي", fr: "Organisateur maison", en: "Home Space Organizer" }, price: 2400, old: 2950, img: "./logo.png" },
+    { id: "p6", cat: "electronics", name: { ar: "إضاءة مكتب ومحيطية LED", fr: "Lampe LED bureau", en: "LED Desk Ambient Light" }, price: 2200, old: 2700, img: "./hero.png" },
+  ];
+
+  let products = [...defaultProducts];
 
   const state = { lang: "ar", cat: "all", query: "" };
   const $ = (s) => document.querySelector(s);
@@ -453,29 +524,32 @@
   }
 
   function normalizeRootImg(src) {
-    if (!src || typeof src !== "string") return "";
+    if (!src || typeof src !== "string") return "./logo.png";
     if (/^(https?:\/\/|data:|blob:)/i.test(src)) return src;
     return "./" + src.replace(/^(\.\/|\/|img\/)+/i, "");
+  }
+
+  function fallbackSvg(label) {
+    const safe = String(label || "Souki Store").slice(0, 18).replace(/[<>&"]/g, "");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="330" viewBox="0 0 300 330"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#157a8c"/><stop offset="100%" stop-color="#1d3d7a"/></linearGradient></defs><rect width="300" height="330" rx="20" fill="url(#g)"/><circle cx="150" cy="135" r="46" fill="rgba(255,255,255,0.16)"/><text x="150" y="145" text-anchor="middle" fill="#ffd166" font-family="sans-serif" font-size="24" font-weight="bold">SOUKI</text><text x="150" y="215" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="15">${safe}</text></svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
 
   function pickImg(p) {
     const raw = (typeof p.img === "string" && p.img)
       ? p.img
-      : (Array.isArray(p.images) && p.images[0] ? p.images[0] : "");
+      : (Array.isArray(p.images) && p.images[0] ? p.images[0] : "./logo.png");
     return normalizeRootImg(raw);
   }
 
   async function loadExistingProducts() {
+    let merged = [];
     try {
       const res = await fetch("./products.json", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         const list = Array.isArray(data) ? data : (Array.isArray(data.products) ? data.products : []);
-        if (list.length) {
-          products = list;
-          renderAll();
-          return;
-        }
+        if (list.length) merged = merged.concat(list);
       }
     } catch (_) {}
 
@@ -484,11 +558,16 @@
       try {
         const parsed = JSON.parse(localStorage.getItem(k));
         if (parsed && Array.isArray(parsed.products) && parsed.products.length) {
-          products = parsed.products;
-          renderAll();
-          return;
+          merged = merged.concat(parsed.products);
         }
       } catch (_) {}
+    }
+
+    if (merged.length) {
+      const seen = new Set(merged.map((item) => String(item.id || pickText(item.name))));
+      const extra = defaultProducts.filter((item) => !seen.has(String(item.id)));
+      products = merged.concat(extra);
+      renderAll();
     }
   }
 
@@ -496,7 +575,9 @@
     const dict = i18n[state.lang];
     document.documentElement.lang = state.lang;
     document.documentElement.dir = dict.dir;
-    document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = dict[el.dataset.t]));
+    document.querySelectorAll("[data-t]").forEach((el) => {
+      if (dict[el.dataset.t]) el.textContent = dict[el.dataset.t];
+    });
     $("#searchInput").placeholder = dict.search;
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
     const arrow = $(".cta .arrow");
@@ -505,7 +586,7 @@
 
   function renderChips() {
     $("#chips").innerHTML = categories.map((c) => `
-      <button class="chip ${c.id === state.cat ? "active" : ""}" role="tab" aria-selected="${c.id === state.cat}" data-cat="${c.id}">
+      <button type="button" class="chip ${c.id === state.cat ? "active" : ""}" role="tab" aria-selected="${c.id === state.cat}" data-cat="${c.id}">
         ${c.id === "all" ? "" : `<i data-lucide="${c.icon}"></i>`}${t("cats")[c.id]}
       </button>`).join("");
   }
@@ -524,13 +605,14 @@
       const old = Number(p.old) || 0;
       const off = old > price ? Math.round((1 - price / old) * 100) : 0;
       const imgSrc = pickImg(p);
-      const title = pickText(p.name);
+      const title = pickText(p.name) || "منتج سوقي ستور";
+      const safeTitle = title.replace(/"/g, "&quot;");
       return `
       <article class="product" style="animation-delay:${i * 60}ms">
         <div class="product-media">
-          ${imgSrc ? `<img src="${imgSrc}" alt="${title}" loading="lazy" />` : ""}
+          <img src="${imgSrc}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null;this.src=fallbackSvg('${safeTitle.replace(/'/g, "")}')" />
           ${off > 0 ? `<span class="badge">-${off}% OFF</span>` : ""}
-          <button class="add" data-id="${p.id}" aria-label="${t("selected")}"><i data-lucide="plus"></i></button>
+          <button type="button" class="add" data-id="${p.id || i}" aria-label="${t("selected")}"><i data-lucide="plus"></i></button>
         </div>
         <h4>${title}</h4>
         <div class="price"><strong>${fmt(price)} ${cur}</strong>${old > price ? `<s>${fmt(old)}</s>` : ""}</div>
@@ -579,10 +661,18 @@
   $("#products").addEventListener("click", (e) => {
     const b = e.target.closest(".add");
     if (!b) return;
-    toast(t("selected"));
+    const card = b.closest(".product");
+    const name = card ? card.querySelector("h4")?.textContent : "";
+    toast(name ? `${t("selected")}: ${name}` : t("selected"));
   });
 
-  $("#browseBtn").addEventListener("click", () => $("#shop").scrollIntoView({ behavior: "smooth" }));
+  $("#browseBtn").addEventListener("click", () => {
+    state.cat = "all";
+    renderChips();
+    renderProducts();
+    lucide.createIcons();
+    $("#shop").scrollIntoView({ behavior: "smooth" });
+  });
 
   $("#soundBtn").addEventListener("click", (e) => {
     const btn = e.currentTarget;
@@ -591,6 +681,42 @@
     btn.innerHTML = `<i data-lucide="${muted ? "volume-2" : "volume-x"}"></i>`;
     lucide.createIcons();
   });
+
+  const assistantModal = $("#assistantModal");
+  $("#chatFab").addEventListener("click", () => {
+    $("#assistantReply").textContent = t("assistantWelcome");
+    assistantModal.classList.add("open");
+  });
+  $("#closeAssistant").addEventListener("click", () => assistantModal.classList.remove("open"));
+  assistantModal.addEventListener("click", (e) => {
+    if (e.target === assistantModal) assistantModal.classList.remove("open");
+  });
+  document.querySelectorAll(".assistant-quick button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ask = btn.dataset.ask;
+      if (ask === "delivery") $("#assistantReply").textContent = t("aDelivery");
+      else if (ask === "inspect") $("#assistantReply").textContent = t("aInspect");
+      else if (ask === "allCats") {
+        state.cat = "all";
+        state.query = "";
+        $("#searchInput").value = "";
+        renderChips();
+        renderProducts();
+        lucide.createIcons();
+        $("#assistantReply").textContent = t("aAll");
+        assistantModal.classList.remove("open");
+        $("#shop").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  const heroImgEl = document.querySelector(".hero-img img");
+  if (heroImgEl) {
+    heroImgEl.addEventListener("error", function () {
+      this.onerror = null;
+      this.src = fallbackSvg("Souki Store");
+    });
+  }
 
   renderAll();
   loadExistingProducts();
